@@ -92,8 +92,9 @@ see [operations](operations.md).
 
 | Ask for | Skill |
 |---|---|
-| Capture and advance leads, convert one into a customer and an opportunity | `oryh-crm` |
+| Capture and advance leads, convert one into a customer and an opportunity; record who introduced a deal, who the end client is, and open the project once it is won | `oryh-crm` |
 | Record orders from Tmall, JD or another platform — dedup by the platform number, translate listings through the product map, confirm the unmapped ones once | `oryh-order-submit` |
+| Land a whole platform export as drafts — dedup, translate through the map, propose the likeliest product for the rest, and have the person confirm every proposal in one message before the drafts are created | `oryh-channel-order-import` |
 | Resolve platform listings to catalog products by this workspace's own rules — the rules are the skill's calibration, the confirmed pairings are the map | `oryh-product-matching` |
 
 ## Procurement and stock
@@ -101,7 +102,7 @@ see [operations](operations.md).
 | Ask for | Skill |
 |---|---|
 | Place and maintain purchase orders, receive against them; hand an OEM factory the material advice from the bill of materials | `oryh-purchase-order` |
-| File a contract's original and its key terms, then ask "what is the payment schedule on this one" | `oryh-contracts` |
+| File a contract's original and its key terms, then ask "what is the payment schedule on this one"; reference the upstream agreement a subcontract serves | `oryh-contracts` |
 | Goods in, goods out, counts, adjustments; reservations, picklists, shipments and their stock posting | `oryh-inventory` |
 
 ## Finance
@@ -116,8 +117,8 @@ see [operations](operations.md).
 Settlement is a ledger, not a status field — an invoice is not "paid" because
 somebody set it to paid, it is paid because payments were matched against it.
 The reasoning is in [invoices, payments and
-settlement](https://github.com/AIE-enginehub/Oryh/blob/main/docs/receivables-payables.md) and [billing
-accounts](https://github.com/AIE-enginehub/Oryh/blob/main/docs/billing-accounts.md).
+settlement](../design/receivables-payables.md) and [billing
+accounts](../design/billing-accounts.md).
 
 ## HR and pay
 
@@ -128,7 +129,7 @@ accounts](https://github.com/AIE-enginehub/Oryh/blob/main/docs/billing-accounts.
 
 Pay is the sharpest example of reads being permissions: `oryh-payslip` shows a
 person their own payslip with no special grant, and shows a batch only to
-someone the workspace deliberately named. See [payroll](https://github.com/AIE-enginehub/Oryh/blob/main/docs/payroll.md).
+someone the workspace deliberately named. See [payroll](../design/payroll.md).
 
 ## Administrators
 

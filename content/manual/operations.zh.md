@@ -36,7 +36,7 @@ docker compose logs -f api
 在你配好 SMTP 之前，`ORYH_EMAIL_BACKEND=console` 会把外发邮件打印到 API 日志而不是发出去。应付几封邀请是够用的：
 
 ```bash
-docker compose logs api | grep -A6 "\oryh email\"
+docker compose logs api | grep -A6 "\[oryh email\]"
 ```
 
 切到 SMTP 之前，先设 `ORYH_BASE_URL`。安全链接 —— 邀请、密码重置 —— 在没有声明规范源的情况下会拒绝发送，因为一个「按请求碰巧从哪个地址进来」拼出来的链接，不是能寄给人的东西。
@@ -54,7 +54,7 @@ docker compose --profile flow-runner up -d
 `flow-runner-credentials.json`——驱动哪个工作区，用一把服务密钥（首次启动那把就行；`GET /api/v1/tenant` 返回工作区 id）：
 
 ```json
-{"tenant_id": "<工作区 id>", "api_key": "<服务密钥>"}
+[{"tenant_id": "<工作区 id>", "api_key": "<服务密钥>"}]
 ```
 
 `flow-runner-provider.json`——你的 agent 运行时读取模型凭据的环境变量，一个扁平对象；跑 stub adapter 时写 `{}`：

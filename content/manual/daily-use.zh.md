@@ -59,8 +59,9 @@ agent 写任何东西之前——报销、发货、库存过账、记一笔付�
 
 | 你要什么 | 技能 |
 |---|---|
-| 记线索、推进线索、把成熟线索转成客户和商机 | `oryh-crm` |
+| 记线索、推进线索、把成熟线索转成客户和商机；记下谁介绍的、末端客户是谁，成交后一步建项目 | `oryh-crm` |
 | 录入天猫、京东等平台订单 —— 按平台单号防重、商品经映射表翻译、没映射的确认一次以后就记住 | `oryh-order-submit` |
+| 把整份平台导出批量落成草稿 —— 防重、经映射表翻译、没映射的自动找出最可能的商品，所有建议由人一次确认后才建草稿 | `oryh-channel-order-import` |
 | 把平台商品按本工作区自己的规则对到产品目录 —— 规则写在这个技能的 calibration 里，确认过的对应关系记在映射表 | `oryh-product-matching` |
 
 ## 采购与库存
@@ -68,7 +69,7 @@ agent 写任何东西之前——报销、发货、库存过账、记一笔付�
 | 你要什么 | 技能 |
 |---|---|
 | 下采购单、维护、按单收货；按物料清单给代工厂提原料建议 | `oryh-purchase-order` |
-| 存合同原件与关键条款，然后问"这份合同付款节奏是怎样的" | `oryh-contracts` |
+| 存合同原件与关键条款，然后问"这份合同付款节奏是怎样的"；引用分包所服务的上游协议 | `oryh-contracts` |
 | 入库、出库、盘点、调整；占货、拣货单、发货与过账 | `oryh-inventory` |
 
 ## 财务
@@ -80,7 +81,7 @@ agent 写任何东西之前——报销、发货、库存过账、记一笔付�
 | 客户预存款与挂账额度 | `oryh-billing-account` |
 | 钱在哪、怎么动 —— 银行户与平台账户、流水导入、手续费作为台账事实、一行对一张付款或对整批代发工资 | `oryh-treasury` |
 
-核销是一本账，不是一个状态字段 —— 一张发票不会因为谁把它设成「已付」就付了，它付了是因为有付款被匹配上去。原因见[发票、收付款与核销](https://github.com/AIE-enginehub/Oryh/blob/main/docs/receivables-payables.md)和[账户余额](https://github.com/AIE-enginehub/Oryh/blob/main/docs/billing-accounts.md)。
+核销是一本账，不是一个状态字段 —— 一张发票不会因为谁把它设成「已付」就付了，它付了是因为有付款被匹配上去。原因见[发票、收付款与核销](../design/receivables-payables.md)和[账户余额](../design/billing-accounts.md)。
 
 ## 人事与薪酬
 
@@ -89,7 +90,7 @@ agent 写任何东西之前——报销、发货、库存过账、记一笔付�
 | 设定或调整某人的薪酬条款 | `oryh-payroll` |
 | 看工资 —— 自己的，或持有 `payroll.read` 时看一批 | `oryh-payslip` |
 
-工资是「读也是权限」最锋利的例子：`oryh-payslip` 不需要任何额外授权就能让人看自己的工资条，而看一整批只对工作区明确指定的人开放。见[薪酬](https://github.com/AIE-enginehub/Oryh/blob/main/docs/payroll.md)。
+工资是「读也是权限」最锋利的例子：`oryh-payslip` 不需要任何额外授权就能让人看自己的工资条，而看一整批只对工作区明确指定的人开放。见[薪酬](../design/payroll.md)。
 
 ## 管理员
 

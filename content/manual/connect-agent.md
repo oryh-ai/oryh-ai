@@ -15,7 +15,7 @@ key and the skill bundle that key is scoped to.
 Nothing is copied between you and the agent, and you never type a password
 into an agent. What you approve is a specific device, named on the page,
 holding a short code the agent also shows you. The design note is
-[the device flow](https://github.com/AIE-enginehub/Oryh/blob/main/docs/device-flow.md).
+[the device flow](../design/device-flow.md).
 
 ## 1. Download the bootstrap skill
 
@@ -60,7 +60,7 @@ that credential is scoped to. The bundle is generated from what **you** hold —
 your role's capabilities and the skills your workspace has aimed at you — so
 two colleagues connecting from identical laptops get different bundles. That
 is not a bug to report; it is the point. See [capabilities and
-skills](https://github.com/AIE-enginehub/Oryh/blob/main/docs/capabilities-skills-api.md).
+skills](../design/capabilities-skills-api.md).
 
 Connecting a second device does not invalidate the first. Each device holds
 its own key.

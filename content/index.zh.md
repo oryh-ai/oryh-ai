@@ -1,7 +1,7 @@
 # ORYH
 
-ORYH 是一个 AI 原生的 OA/BPM 平台。业务逻辑不在服务端 —— 它在 agent 代表某个人
-加载的 Skill 里，而服务端记录真正发生了什么。
+ORYH 是一套开源 ERP 和 CRM。团队用自然语言写下业务规则，Agent 解读规则并执行流程。
+ORYH 校验权限，记录每笔交易和每次审批。
 
 ## 自己把它跑起来
 
@@ -17,6 +17,16 @@ docker compose up -d --build
 
 开源内核以 Apache-2.0 发布于
 [AIE-enginehub/Oryh](https://github.com/AIE-enginehub/Oryh)。
+
+## 设计说明
+
+从[业务规则](design/business-rules.md)了解如何在工作区发布规则。
+[权限与技能](design/capabilities-skills-api.md)介绍 ORYH 如何校验 Agent 的操作权限。
+[应收与应付](design/receivables-payables.md)以发票、付款和结算为例说明交易记录的设计。
+这些设计文档目前以英文提供。
+
+更多[技术文档](https://github.com/AIE-enginehub/Oryh/tree/main/docs)随代码发布。
+在运行中的实例上打开 `/redoc` 即可查看 API 文档。
 
 ## 文章
 
@@ -74,10 +84,3 @@ docker compose up -d --build
 - [低价中标的项目，拿什么养真正的 FDE？](writing/fde/low-bid-projects-cannot-grow-real-fdes.md)
 - [一个超级个体能救项目，救不了整套交付模式](writing/fde/one-hero-is-not-a-delivery-model.md)
 - [现场项目经理就叫现场项目经理，何必冒充 FDE？](writing/fde/a-project-manager-is-not-a-fde-and-thats-fine.md)
-
-## 设计说明
-
-建模背后的推理 —— 能力与 Skill、设备授权流程，以及每个业务对象各一篇 ——
-随代码发布，不放在这个站上：仓库里的
-[`docs/`](https://github.com/AIE-enginehub/Oryh/tree/main/docs)。
-任何一个运行中的部署，API 文档在 `/redoc`。

@@ -27,4 +27,4 @@ Oryh 是 headless 的。企业真正跑起来靠的那些单据 —— 员工、
 | 6 | [管理控制台](administration.md) —— 逐个页面 |
 | 7 | [运维](operations.md) —— 备份、升级、邮件、排障 |
 
-至于为什么这样建模，设计说明是另一条线：[能力与技能](https://github.com/AIE-enginehub/Oryh/blob/main/docs/capabilities-skills-api.md)、[设备授权流程](https://github.com/AIE-enginehub/Oryh/blob/main/docs/device-flow.md)，以及各个业务对象的说明。
+至于为什么这样建模，设计说明是另一条线：[能力与技能](../design/capabilities-skills-api.md)、[设备授权流程](../design/device-flow.md)，以及各个业务对象的说明。

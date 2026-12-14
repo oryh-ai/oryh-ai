@@ -18,7 +18,7 @@
 **邀请用户**在 *人员与权限 → 用户与邀请*。邀请是一条邮件链接。在 standalone 默认的 `ORYH_EMAIL_BACKEND=console` 下，邮件哪儿也没发 —— 整封信连同链接被打印到 API 日志：
 
 ```bash
-docker compose logs api | grep -A6 "\oryh email\"
+docker compose logs api | grep -A6 "\[oryh email\]"
 ```
 
 把那个链接按你们平时的方式交给本人。在邀请超过几个人之前，先把 SMTP 配好（见[安装部署](install.md)）。
@@ -59,7 +59,7 @@ docker compose logs api | grep -A6 "\oryh email\"
 
 ## 公司制度
 
-`oryh-business-rules` 把公司自己的规矩 —— 员工手册、报销制度、采购审批权限、谁审批什么、单据提交要带什么、批准之后发生什么 —— 记成带版本的、已发布的规则，一个问题一行。每个内置单据族出厂时都带一份审批流程草稿（有的还带数据要求和单据联动）：读一遍、改掉不是你们的句子、发布；草稿上什么都不会跑。它们不是摆设：agent 在决策时会读，所以「每天报销上限 500」写成制度，是一条 agent 会执行的规则，而不是一段没人打开的文字。见[公司制度](https://github.com/AIE-enginehub/Oryh/blob/main/docs/business-rules.md)。
+`oryh-business-rules` 把公司自己的规矩 —— 员工手册、报销制度、采购审批权限、谁审批什么、单据提交要带什么、批准之后发生什么 —— 记成带版本的、已发布的规则，一个问题一行。每个内置单据族出厂时都带一份审批流程草稿（有的还带数据要求和单据联动）：读一遍、改掉不是你们的句子、发布；草稿上什么都不会跑。它们不是摆设：agent 在决策时会读，所以「每天报销上限 500」写成制度，是一条 agent 会执行的规则，而不是一段没人打开的文字。见[公司制度](../design/business-rules.md)。
 
 ## 你自己的对象类型
 

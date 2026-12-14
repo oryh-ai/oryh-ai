@@ -51,7 +51,7 @@ docker compose logs api | grep -A6 "standalone workspace created"
 **你知道管理员邮箱。** 用控制台的密码重置。在默认的 `ORYH_EMAIL_BACKEND=console` 下，这封重置邮件哪儿也没发 —— 它连同链接一起被打印到 API 日志里：
 
 ```bash
-docker compose logs api | grep -A6 "\oryh email\"
+docker compose logs api | grep -A6 "\[oryh email\]"
 ```
 
 打开里面的链接，设一个新密码。

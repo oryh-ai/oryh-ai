@@ -1,8 +1,8 @@
 # ORYH
 
-ORYH is an AI-native OA/BPM platform. The business logic does not live in the
-server — it lives in the Skills an agent loads on behalf of a person, and the
-server records what actually happened.
+ORYH is an open-source ERP and CRM. Teams write their business rules in plain
+language. Agents interpret those rules and run workflows. ORYH checks permissions
+and keeps a record of each transaction and approval.
 
 ## Running it yourself
 
@@ -20,6 +20,16 @@ docker compose up -d --build
 
 The open core is Apache-2.0 at
 [AIE-enginehub/Oryh](https://github.com/AIE-enginehub/Oryh).
+
+## Design notes
+
+Start with [business rules](design/business-rules.md) to see how a workspace
+publishes policy. Read [capabilities and skills](design/capabilities-skills-api.md)
+to learn how ORYH checks what each agent can do. For a transaction example,
+see [receivables and payables](design/receivables-payables.md).
+
+More [technical notes](https://github.com/AIE-enginehub/Oryh/tree/main/docs)
+ship with the code. Open `/redoc` on a running instance for the API reference.
 
 ## Writing
 
@@ -78,10 +88,3 @@ Outside the series:
 - [What Pays for a Real FDE on a Low-Bid Project?](writing/fde/low-bid-projects-cannot-grow-real-fdes.md)
 - [One Hero Can Save a Project. That Is Not a Delivery Model.](writing/fde/one-hero-is-not-a-delivery-model.md)
 - [A Project Manager Is Not an FDE. That Is Fine.](writing/fde/a-project-manager-is-not-a-fde-and-thats-fine.md)
-
-## Design notes
-
-The reasoning behind the modelling — capabilities and Skills, the device flow,
-and one note per business object — ships with the code rather than living here:
-[`docs/`](https://github.com/AIE-enginehub/Oryh/tree/main/docs) in the
-repository. The API documents itself at `/redoc` on any running deployment.
