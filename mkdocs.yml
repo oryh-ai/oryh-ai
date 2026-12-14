@@ -10,20 +10,28 @@ copyright: Apache-2.0 · ORYH is a trademark of its owner — see TRADEMARK.md
 docs_dir: content
 theme:
   name: material
+  logo: assets/oryh-icon.png
+  favicon: assets/oryh-icon.png
   language: en
   features:
-  - navigation.sections
+  - navigation.tabs
+  - navigation.tabs.sticky
+  - navigation.tracking
   - navigation.top
   - content.code.copy
   - search.suggest
   palette:
   - media: '(prefers-color-scheme: light)'
     scheme: default
+    primary: teal
+    accent: green
     toggle:
       icon: material/weather-night
       name: Switch to dark mode
   - media: '(prefers-color-scheme: dark)'
     scheme: slate
+    primary: teal
+    accent: green
     toggle:
       icon: material/weather-sunny
       name: Switch to light mode
@@ -40,26 +48,51 @@ plugins:
       name: 简体中文
       build: true
       nav_translations:
-        User manual: 使用手册
-        Platform: 平台
-        Business objects: 业务对象
         Home: 首页
+        Articles: 文章
+        All articles: 全部文章
+        Getting started: 快速入门
+        Core concepts: 核心概念
+        Business scenarios: 业务场景
+        Customization: 业务定制
+        Administration: 管理与运维
+        Technical reference: 技术参考
         Design notes: 设计说明
+        What is ORYH?: 认识 ORYH
+        Quick start and installation: 快速安装与试用
+        First boot: 首次启动
+        Connect your agent: 接入 Agent
+        Your first transaction: 第一笔业务
+        Business facts: 业务事实
+        Agents and decisions: Agent 如何决策
         Business rules: 业务规则
-        Device flow: 设备授权流程
-        Capabilities and skills: 权限与技能
+        Skills and permissions: 技能与权限
+        Audit and accountability: 审计与责任追溯
+        Sales and fulfillment: 销售与订单履约
+        Procurement and inventory: 采购与库存
+        Finance and accounting: 财务与会计
+        HR and payroll: 人事与薪酬
+        Projects and budgets: 项目与预算
+        CRM and marketing: 客户关系与营销
+        Daily use by role: 按岗位查技能
+        Change a rule: 修改业务规则
+        Customize skills: 定制技能
+        Define an object type: 自定义对象类型
+        Automate approvals: 审批自动化
+        Workspace setup: 初始化工作区
+        Users and console access: 用户、权限与控制台
+        Security and credentials: 安全与凭据
+        Deployment and operations: 部署与运维
+        Architecture: 架构
+        REST API: REST API
+        MCP: MCP
+        Rule versions and scope: 规则版本与范围
+        Device authorization: 设备授权流程
+        Capability map: 权限与技能对照
         Customers: 客户
         Receivables and payables: 应收与应付
         Billing accounts: 结算账户
         Payroll: 薪资
-        Overview: 手册总览
-        Install: 安装部署
-        First boot: 首次启动
-        Connect your agent: 接入你的 Agent
-        Set up the workspace: 初始化工作区
-        Daily use: 日常使用
-        Administration: 管理控制台
-        Operations: 运维
         It Started with a Timesheet: 从一张工时单开始
         What If the ERP User Is an Agent?: 如果用 ERP 的主要是 Agent，软件要怎么写？
         Software Keeps the Records. Agents Handle the Logic.: 软件负责记录，Agent 负责逻辑
@@ -107,7 +140,7 @@ plugins:
         What Pays for a Real FDE on a Low-Bid Project?: 低价中标的项目，拿什么养真正的 FDE？
         One Hero Can Save a Project. That Is Not a Delivery Model.: 一个超级个体能救项目，救不了整套交付模式
         A Project Manager Is Not an FDE. That Is Fine.: 现场项目经理就叫现场项目经理，何必冒充 FDE？
-        Writing: 文章
+        Design essays: 设计随笔
         Ontology essays: 本体论随笔
         FDE essays: FDE 随笔
 - redirects:
@@ -123,6 +156,7 @@ plugins:
 markdown_extensions:
 - admonition
 - attr_list
+- md_in_html
 - tables
 - toc:
     permalink: true
@@ -131,66 +165,93 @@ markdown_extensions:
     anchor_linenums: true
 nav:
 - Home: index.md
-- User manual:
-  - Overview: manual/index.md
-  - Install: manual/install.md
+- Getting started:
+  - What is ORYH?: manual/index.md
+  - Quick start and installation: manual/install.md
   - First boot: manual/first-boot.md
   - Connect your agent: manual/connect-agent.md
-  - Set up the workspace: manual/workspace.md
-  - Daily use: manual/daily-use.md
-  - Administration: manual/administration.md
-  - Operations: manual/operations.md
-- Design notes:
-  - Business rules: design/business-rules.md
-  - Device flow: design/device-flow.md
-  - Capabilities and skills: design/capabilities-skills-api.md
-  - Customers: design/customers.md
-  - Receivables and payables: design/receivables-payables.md
-  - Billing accounts: design/billing-accounts.md
-  - Payroll: design/payroll.md
-- Writing:
-  - It Started with a Timesheet: writing/01-it-started-with-a-timesheet.md
-  - What If the ERP User Is an Agent?: writing/02-when-agents-use-erp.md
-  - Software Keeps the Records. Agents Handle the Logic.: writing/03-software-records-agents-decide.md
-  - Why Company Rules Shouldn't Become a Pile of `if` Statements: writing/04-why-rules-should-not-be-if-statements.md
-  - Workflow Position Isn't a Status: writing/05-workflow-position-is-not-a-status.md
-  - An Agent Can Disappear. The Work Can't.: writing/06-an-agent-can-disappear-the-work-cant.md
-  - Why Do We Need a Flow Runner?: writing/07-why-we-need-a-flow-runner.md
-  - Who Actually Took This Step?: writing/08-who-actually-took-this-step.md
-  - The API Exists. Why Does the Agent Still Get It Wrong?: writing/09-the-api-exists-why-does-the-agent-still-get-it-wrong.md
-  - When Product Names Don't Match, Don't Guess: writing/10-when-product-names-dont-match-dont-guess.md
-  - We Gave the Agent Custom Objects. It Bypassed the Business Model: writing/11-custom-objects-bypassed-the-business-model.md
-  - The Contract Summary Looks Good. Where Is the Original?: writing/12-the-contract-summary-looks-good-where-is-the-original.md
-  - A Material Shortage Is Not a Purchase Decision: writing/13-a-material-shortage-is-not-a-purchase-decision.md
-  - One Bank Debit, Ten Payment Records: writing/14-one-bank-debit-ten-payment-records.md
-  - Why “Days of Leave Left” Isn't a Field: writing/15-why-days-of-leave-left-isnt-a-field.md
-  - Reserved Stock Hasn't Left the Warehouse: writing/16-reserved-stock-hasnt-left-the-warehouse.md
-  - We Marked a Customer as a Dealer. What Happens Next?: writing/17-we-marked-a-customer-as-a-dealer-what-happens-next.md
-  - Why Can't Customization Start With a Sentence?: writing/18-customization-starts-with-a-sentence.md
-  - A New Order Channel: writing/19-a-new-order-channel-doesnt-need-a-new-workflow-engine.md
-  - Add One Rule. Why Did the Others Disappear?: writing/20-add-one-rule-dont-replace-the-rest.md
-  - ERP for the AI Era Needs a Rewrite, Not an Agent Add-on: writing/ai-era-erp-needs-a-rewrite.md
-  - ERP and CRM Are Fading into the Background: writing/ai-native-erp-crm-market.md
-- Ontology essays:
-  - Ontology Isn't the Foundation of Enterprise AI: writing/ontology/ontology-is-not-the-foundation-of-enterprise-ai.md
-  - An Ontology Starts Aging the Day It's Built: writing/ontology/an-ontology-ages-from-the-day-its-built.md
-  - Stop Worshipping Ontology: writing/ontology/facts-before-relationship-labels.md
-  - We Still Struggle with Objects. Why Bet Enterprise AI on an Ontology?: writing/ontology/if-we-cant-get-objects-right-why-build-ontology.md
-  - A Million Edges Still Cannot Read a Sentence: writing/ontology/a-million-edges-cannot-read-a-sentence.md
-  - If AI Can Draw the Company's Map, Why Make It Follow the Map?: writing/ontology/if-ai-can-draw-the-map-why-make-it-follow-the-map.md
-  - How Many Objects Are There in One Car?: writing/ontology/how-many-objects-in-one-car.md
-  - A Tire Becomes an Object Today. Who Fixes Yesterday's System?: writing/ontology/when-a-tire-becomes-an-object-who-fixes-yesterday.md
-  - Old Repair Records Have No Tire IDs. Can a New Ontology Invent Them?: writing/ontology/a-new-ontology-cannot-invent-old-tires.md
-  - One “Unless” in the Policy. What Happens to Yesterday's Approvals?: writing/ontology/one-unless-can-undo-yesterdays-answer.md
-  - The Ontology Worked. Then Nobody Dared Change It.: writing/ontology/the-ontology-worked-until-nobody-dared-change-it.md
-- FDE essays:
-  - Does an FDE Badge Make You an Enterprise AI Expert?: writing/fde/a-new-badge-does-not-make-an-ai-expert.md
-  - Even Mature ERP Needs Extensions. Does Calling Someone an FDE Remove Development?: writing/fde/sap-needs-extensions-a-new-title-doesnt-remove-development.md
-  - Less Customer-Specific Code, More Judgment on Site: writing/fde/less-customer-code-more-judgment.md
-  - Industry Experience Is Not a Model-Operator Certificate: writing/fde/industry-veteran-not-model-operator.md
-  - If You Do Not Know Who Decides, What Exactly Are You Deploying?: writing/fde/you-dont-know-who-decides.md
-  - Can an FDE Bootcamp Teach Industry Experience?: writing/fde/you-cant-train-experience-in-a-bootcamp.md
-  - Can an Ordinary Company Afford a Real FDE?: writing/fde/can-an-ordinary-company-afford-a-real-fde.md
-  - What Pays for a Real FDE on a Low-Bid Project?: writing/fde/low-bid-projects-cannot-grow-real-fdes.md
-  - One Hero Can Save a Project. That Is Not a Delivery Model.: writing/fde/one-hero-is-not-a-delivery-model.md
-  - A Project Manager Is Not an FDE. That Is Fine.: writing/fde/a-project-manager-is-not-a-fde-and-thats-fine.md
+  - Your first transaction: start/first-transaction.md
+- Core concepts:
+  - Business facts: concepts/facts.md
+  - Agents and decisions: concepts/agents.md
+  - Business rules: concepts/rules.md
+  - Skills and permissions: concepts/skills.md
+  - Audit and accountability: concepts/audit.md
+- Business scenarios:
+  - Sales and fulfillment: scenarios/sales.md
+  - Procurement and inventory: scenarios/procurement.md
+  - Finance and accounting: scenarios/finance.md
+  - HR and payroll: scenarios/payroll.md
+  - Projects and budgets: scenarios/projects.md
+  - CRM and marketing: scenarios/crm.md
+  - Daily use by role: manual/daily-use.md
+- Customization:
+  - Change a rule: customization/rules.md
+  - Customize skills: customization/skills.md
+  - Define an object type: customization/objects.md
+  - Automate approvals: customization/approvals.md
+- Administration:
+  - Workspace setup: manual/workspace.md
+  - Users and console access: manual/administration.md
+  - Security and credentials: admin/security.md
+  - Deployment and operations: manual/operations.md
+- Technical reference:
+  - Architecture: reference/architecture.md
+  - REST API: reference/rest.md
+  - MCP: reference/mcp.md
+  - Design notes:
+    - Rule versions and scope: design/business-rules.md
+    - Device authorization: design/device-flow.md
+    - Capability map: design/capabilities-skills-api.md
+    - Customers: design/customers.md
+    - Receivables and payables: design/receivables-payables.md
+    - Billing accounts: design/billing-accounts.md
+    - Payroll: design/payroll.md
+- Articles:
+  - All articles: writing/index.md
+  - Design essays:
+    - It Started with a Timesheet: writing/01-it-started-with-a-timesheet.md
+    - What If the ERP User Is an Agent?: writing/02-when-agents-use-erp.md
+    - Software Keeps the Records. Agents Handle the Logic.: writing/03-software-records-agents-decide.md
+    - Why Company Rules Shouldn't Become a Pile of `if` Statements: writing/04-why-rules-should-not-be-if-statements.md
+    - Workflow Position Isn't a Status: writing/05-workflow-position-is-not-a-status.md
+    - An Agent Can Disappear. The Work Can't.: writing/06-an-agent-can-disappear-the-work-cant.md
+    - Why Do We Need a Flow Runner?: writing/07-why-we-need-a-flow-runner.md
+    - Who Actually Took This Step?: writing/08-who-actually-took-this-step.md
+    - The API Exists. Why Does the Agent Still Get It Wrong?: writing/09-the-api-exists-why-does-the-agent-still-get-it-wrong.md
+    - When Product Names Don't Match, Don't Guess: writing/10-when-product-names-dont-match-dont-guess.md
+    - We Gave the Agent Custom Objects. It Bypassed the Business Model: writing/11-custom-objects-bypassed-the-business-model.md
+    - The Contract Summary Looks Good. Where Is the Original?: writing/12-the-contract-summary-looks-good-where-is-the-original.md
+    - A Material Shortage Is Not a Purchase Decision: writing/13-a-material-shortage-is-not-a-purchase-decision.md
+    - One Bank Debit, Ten Payment Records: writing/14-one-bank-debit-ten-payment-records.md
+    - Why “Days of Leave Left” Isn't a Field: writing/15-why-days-of-leave-left-isnt-a-field.md
+    - Reserved Stock Hasn't Left the Warehouse: writing/16-reserved-stock-hasnt-left-the-warehouse.md
+    - We Marked a Customer as a Dealer. What Happens Next?: writing/17-we-marked-a-customer-as-a-dealer-what-happens-next.md
+    - Why Can't Customization Start With a Sentence?: writing/18-customization-starts-with-a-sentence.md
+    - A New Order Channel: writing/19-a-new-order-channel-doesnt-need-a-new-workflow-engine.md
+    - Add One Rule. Why Did the Others Disappear?: writing/20-add-one-rule-dont-replace-the-rest.md
+    - ERP for the AI Era Needs a Rewrite, Not an Agent Add-on: writing/ai-era-erp-needs-a-rewrite.md
+    - ERP and CRM Are Fading into the Background: writing/ai-native-erp-crm-market.md
+  - Ontology essays:
+    - Ontology Isn't the Foundation of Enterprise AI: writing/ontology/ontology-is-not-the-foundation-of-enterprise-ai.md
+    - An Ontology Starts Aging the Day It's Built: writing/ontology/an-ontology-ages-from-the-day-its-built.md
+    - Stop Worshipping Ontology: writing/ontology/facts-before-relationship-labels.md
+    - We Still Struggle with Objects. Why Bet Enterprise AI on an Ontology?: writing/ontology/if-we-cant-get-objects-right-why-build-ontology.md
+    - A Million Edges Still Cannot Read a Sentence: writing/ontology/a-million-edges-cannot-read-a-sentence.md
+    - If AI Can Draw the Company's Map, Why Make It Follow the Map?: writing/ontology/if-ai-can-draw-the-map-why-make-it-follow-the-map.md
+    - How Many Objects Are There in One Car?: writing/ontology/how-many-objects-in-one-car.md
+    - A Tire Becomes an Object Today. Who Fixes Yesterday's System?: writing/ontology/when-a-tire-becomes-an-object-who-fixes-yesterday.md
+    - Old Repair Records Have No Tire IDs. Can a New Ontology Invent Them?: writing/ontology/a-new-ontology-cannot-invent-old-tires.md
+    - One “Unless” in the Policy. What Happens to Yesterday's Approvals?: writing/ontology/one-unless-can-undo-yesterdays-answer.md
+    - The Ontology Worked. Then Nobody Dared Change It.: writing/ontology/the-ontology-worked-until-nobody-dared-change-it.md
+  - FDE essays:
+    - Does an FDE Badge Make You an Enterprise AI Expert?: writing/fde/a-new-badge-does-not-make-an-ai-expert.md
+    - Even Mature ERP Needs Extensions. Does Calling Someone an FDE Remove Development?: writing/fde/sap-needs-extensions-a-new-title-doesnt-remove-development.md
+    - Less Customer-Specific Code, More Judgment on Site: writing/fde/less-customer-code-more-judgment.md
+    - Industry Experience Is Not a Model-Operator Certificate: writing/fde/industry-veteran-not-model-operator.md
+    - If You Do Not Know Who Decides, What Exactly Are You Deploying?: writing/fde/you-dont-know-who-decides.md
+    - Can an FDE Bootcamp Teach Industry Experience?: writing/fde/you-cant-train-experience-in-a-bootcamp.md
+    - Can an Ordinary Company Afford a Real FDE?: writing/fde/can-an-ordinary-company-afford-a-real-fde.md
+    - What Pays for a Real FDE on a Low-Bid Project?: writing/fde/low-bid-projects-cannot-grow-real-fdes.md
+    - One Hero Can Save a Project. That Is Not a Delivery Model.: writing/fde/one-hero-is-not-a-delivery-model.md
+    - A Project Manager Is Not an FDE. That Is Fine.: writing/fde/a-project-manager-is-not-a-fde-and-thats-fine.md

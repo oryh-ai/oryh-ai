@@ -72,4 +72,6 @@ unzip -l oryh-connect.zip
 
 ## 下一步
 
+在演示公司试做[第一笔业务](https://docs.oryh.ai/zh/start/first-transaction/)。
+
 [初始化工作区](workspace.md)或[尝试日常业务](daily-use.md)。

@@ -1,7 +1,8 @@
-# User manual
+# What is ORYH? {#user-manual}
 
-This manual covers the self-hosted edition of ORYH. Each deployment has one
-company. If your team already uses **oryh.ai**, go directly to
+ORYH is an open-source ERP and CRM for teams using general-purpose AI agents. An agent reads the relevant policy, proposes a decision and requests an action. ORYH checks authority and consistency, then records the result. Changing the warehouse policy leaves the original order intact.
+
+Each self-hosted deployment has one company. If your team already uses **oryh.ai**, go directly to
 [hosted agent sign-in](connect-agent.md#hosted-workspace).
 
 <a id="the-shape-of-the-thing"></a>
@@ -12,7 +13,8 @@ company. If your team already uses **oryh.ai**, go directly to
    database contains the fictional company **Northwind Instruments**.
 2. [Connect a local agent](connect-agent.md) and ask for the customer and
    balance on an open invoice. Check the record in the console.
-3. Read the [business rules](../design/business-rules.md) that guide an agent's
+3. [Preview and save a quotation draft](https://docs.oryh.ai/start/first-transaction/) in the trial. Verify the record before sending anything.
+4. Read the [business rules](../design/business-rules.md) that guide an agent's
    decisions. The console shows who has access, which skills they receive
    and what actually happened.
 

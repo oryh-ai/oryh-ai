@@ -106,4 +106,6 @@ sign-in instead.
 
 ## Next
 
+Try [your first transaction](https://docs.oryh.ai/start/first-transaction/) in the sample company.
+
 [Set up the workspace](workspace.md) or [try a daily task](daily-use.md).

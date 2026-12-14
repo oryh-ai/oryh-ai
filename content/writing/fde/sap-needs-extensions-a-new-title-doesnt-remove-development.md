@@ -20,7 +20,7 @@ Temporary scripts are particularly easy to mislabel as permanent solutions. A co
 
 ## SAP does not pretend software covers everything
 
-Mature products have extensive standard features and configuration. Serious implementation also means recognizing when extension is needed. [SAP's official learning material](https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-transportation-management/exploring-how-to-make-extensions-clean-core-compliant), for example, discusses custom or extension development when standard features and configuration cannot meet a need, along with the maintenance complexity that extensions introduce.
+Mature products have extensive standard features and configuration. Serious implementation also means recognizing when extension is needed. [SAP's official learning material](https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-extended-warehouse-management/exploring-how-to-make-extensions-clean-core-compliant), for example, discusses custom or extension development when standard features and configuration cannot meet a need, along with the maintenance complexity that extensions introduce.
 
 That does not mean every SAP project needs an on-site developer. Some customers fit the standard process; some differences are configurable; others need extension. The narrower point is enough: even a strong traditional ERP has a formal place for extension. How can a fashionable job title make on-site development disappear?
 

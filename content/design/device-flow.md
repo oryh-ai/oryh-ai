@@ -1,4 +1,4 @@
-# Device sign-in and credential-free skills
+# Device sign-in and bundle credentials {#device-sign-in-and-credential-free-skills}
 
 <a id="agent-self-connect-the-browser-device-flow"></a>
 <a id="the-problem"></a>
@@ -8,19 +8,26 @@
 
 ## Check your version
 
-This page describes installations that include `scripts/oryh_connect.py`
-inside `oryh-connect.zip`. Check the archive with `unzip -l oryh-connect.zip`.
-The initial bootstrap is public. Keep personal bundles private.
+Start with [Connect your agent](../manual/connect-agent.md). For hosted MCP, use browser OAuth. For a downloaded skill, inspect the bootstrap with `unzip -l oryh-connect.zip` before choosing a procedure.
 
-**Running the [v2026.12.12 release](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/device-flow.md)?**
-Use the [connection guide](../manual/connect-agent.md) for that edition. Its
-personal bundle can contain a key, and an administrator issuing a replacement
-can invalidate the user's earlier keys. The migration steps below require
-a server that supplies the new helper.
+| Action | [Public v2026.12.12](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/device-flow.md) | Installations shipping `scripts/oryh_connect.py` |
+|---|---|---|
+| Public bootstrap | No personal key | No personal key |
+| Personal bundle | May contain a device key. Protect the entire directory. | Credentials live in a separate private profile. |
+| Device downloads its own bundle | Keeps the existing key | Keeps the existing key |
+| Administrator issues a personal bundle | Invalidates the user's previous active keys | Download alone leaves credentials unchanged |
+
+## Public release procedure
+
+Install the issuing deployment's `oryh-connect` skill. Ask it to connect this device. The skill starts `POST /api/v1/auth/device/start` and keeps the device code private. Verify the issuer, device and short code in your browser before approving. The approved `POST /api/v1/auth/device/token` response is delivered once. Check the signed-in company after `GET /api/v1/my/skill-bundle`. Use `oryh-skill-sync` to refresh existing skills.
+
+A new device authorization adds a device. Explicitly revoke a lost device in **Settings & automation → Access credentials**. The helper commands below do not ship in this release.
 
 <a id="distribution-how-people-get-the-bootstrap-skill"></a>
 
-## The flow
+## Alternative flow for deployments with the helper {#the-flow}
+
+The rest of this page applies only when the issuing server supplies `scripts/oryh_connect.py`. Confirm that file exists before running any helper command.
 
 Download the bootstrap from the issuing site's `/web/connect` page or
 `GET /api/v1/connect-skill`. Extract it under the runtime's skills folder.
@@ -48,7 +55,7 @@ the canonical HTTPS site in production. Personal profiles require HTTPS outside 
 deployment. A bundle still contains private workplace information, including
 names, permissions and tenant-authored instructions.
 
-## Two employers, one agent
+## Two employers on a helper installation {#two-employers-one-agent}
 
 The public manifest identifies the company, deployment and principal.
 Format 2 records `credential_file` and uses `credential_profile` as the file stem. It is the hex SHA-256
@@ -64,7 +71,7 @@ skills parent with `--install-dir <directory>`. Do not rename or merge them.
 
 <a id="after-connecting"></a>
 
-## Local credentials
+## Local credentials with the helper {#local-credentials}
 
 The four helpers (`oryh_request.py`, `bulk_import.py`, `upload_attachment.py`
 and `import_documents.py`) share `oryh_credentials.py`. The path is
@@ -111,7 +118,7 @@ output. A process with arbitrary access as the same OS user can still read
 them. Shared machines need separate OS accounts or a sandbox. MCP continues
 to use its own OAuth client.
 
-## Migration and revocation
+## Helper migration and revocation {#migration-and-revocation}
 
 Use a fresh copy of the issuing site's bootstrap. From its directory run
 
@@ -134,7 +141,7 @@ Otherwise the original key remains valid until expiry or revocation. Sign in
 again and explicitly revoke the old device under **Access credentials**.
 Do this for all exposed copies, including archives, backups and agent history.
 
-The admin download `POST /users/{id}/skill-bundle` and self-service download
+On these helper installations, the admin download `POST /users/{id}/skill-bundle` and self-service download
 `GET /my/skill-bundle` issue no credentials and revoke no devices. Existing
 devices keep working. Use `GET /my/skills/manifest` to check for changes,
 then run `python3 scripts/oryh_connect.py --sync` from the installed sync skill.

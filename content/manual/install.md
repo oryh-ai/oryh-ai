@@ -88,12 +88,7 @@ ORYH_CONSOLE_PORT=127.0.0.1:8080          # the port the gateway publishes
 ORYH_BASE_URL=https://oryh.example.com
 ```
 
-`ORYH_BASE_URL` is the canonical browser origin. Leave it unset on a box you
-reach over plain HTTP by IP — links and origin checks then follow the address
-each request came in on, which is what you want while evaluating. Set it as
-soon as the deployment is reachable by more than you: it is what gets rendered
-into skill bundles, invitation links and password-reset links, and **SMTP
-delivery refuses to send security links without it**.
+Leave `ORYH_BASE_URL` unset only for a loopback trial on the same computer. For access from other machines, configure TLS at the proxy, keep the upstream private and set `ORYH_BASE_URL` to the canonical HTTPS origin. Verify the origin in a new skill bundle and an invitation. SMTP requires an explicit origin for invitation and password-reset links.
 
 ### The first workspace
 

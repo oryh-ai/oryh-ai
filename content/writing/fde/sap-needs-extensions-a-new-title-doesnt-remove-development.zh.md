@@ -20,7 +20,7 @@
 
 ## SAP 也没有声称软件能覆盖一切
 
-成熟产品当然有丰富的标准功能和配置能力。也正因为认真做实施，成熟厂商才会正视扩展。比如 [SAP 的官方学习材料](https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-transportation-management/exploring-how-to-make-extensions-clean-core-compliant)明确谈到：标准功能与配置满足不了需求时，需要定制或扩展开发，同时强调控制扩展带来的维护复杂度。
+成熟产品当然有丰富的标准功能和配置能力。也正因为认真做实施，成熟厂商才会正视扩展。比如 [SAP 的官方学习材料](https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-extended-warehouse-management/exploring-how-to-make-extensions-clean-core-compliant)明确谈到：标准功能与配置满足不了需求时，需要定制或扩展开发，同时强调控制扩展带来的维护复杂度。
 
 这不能被偷换成“所有 SAP 项目都得驻场写代码”。有的客户标准流程就够用，有的用配置解决，有的必须扩展。要说的是另一点：连产品能力很强的传统 ERP 都要为扩展留正式机制，换个时髦岗位名称，怎能假装现场开发已经被消灭？
 

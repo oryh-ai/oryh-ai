@@ -36,7 +36,7 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 `password:` 这一行**只在密码是自动生成时才出现**。如果是你自己通过 `ORYH_STANDALONE_ADMIN_PASSWORD` 设的，系统认为设它的人已经知道，不会回显。
 
-**现在就把这两行存进你们放密钥的地方。** agent key 是这个工作区的服务凭据，password 是你的管理员登录口令。
+**立即将生成的凭据存入私有密钥管理工具。** 工作区服务密钥权限很大，日常工作请使用个人[设备授权](connect-agent.md)。不要把启动日志、邀请或密码重置链接粘贴到聊天或工单中。
 
 ## 登录
 

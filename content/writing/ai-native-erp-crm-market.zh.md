@@ -26,7 +26,7 @@ Microsoft 的 [Dynamics 365 ERP MCP](https://learn.microsoft.com/en-us/dynamics3
 
 [Salesforce](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/agentforce.html) 虽然主要是 CRM，却可能是这场变化中影响最大的厂商之一。它通过托管 MCP 把 ChatGPT、Claude 等外部助手接入 Agentforce，让通用 Agent 可以调用 Salesforce 内已经配置的动作和专用 Agent。销售人员因此可以不再逐页操作 CRM，但外部 Agent 实际上是把任务委托给 Agentforce，底层 Flow、权限、对象模型和业务动作并没有离开 Salesforce。
 
-[Odoo 19](https://www.odoo.com/documentation/19.0/applications/productivity/ai/agents.html) 的做法更轻量，也更容易被中小企业理解。企业可以为内置 Agent 配置 System Prompt、Topics、Tools 和 Sources，并选择 ChatGPT 或 Gemini 模型；普通 Ask AI 主要负责问答、内容处理和打开视图，获得 Topics 与 Tools 的定制 Agent 才能创建线索或修改记录。它的 [AI Server Actions](https://www.odoo.com/documentation/19.0/applications/productivity/ai/server_actions.html) 已经允许模型充当“Manager”选择工具，但实际执行仍依赖 Odoo 中已有的“Worker”动作。Odoo 因而比传统助手更可配置，仍然是在原有模块和自动化框架中加入一层 Agent 能力。
+[Odoo 19](https://www.odoo.com/documentation/19.0/applications/productivity/ai/agents.html) 的做法更轻量，也更容易被中小企业理解。企业可以为内置 Agent 配置 System Prompt、Topics、Tools 和 Sources，并选择 ChatGPT 或 Gemini 模型；普通 Ask AI 主要负责问答、内容处理和打开视图，获得 Topics 与 Tools 的定制 Agent 才能创建线索或修改记录。它的 [AI Server Actions](https://www.odoo.com/documentation/19.0/applications/productivity/ai/server-actions.html) 已经允许模型充当“Manager”选择工具，但实际执行仍依赖 Odoo 中已有的“Worker”动作。Odoo 因而比传统助手更可配置，仍然是在原有模块和自动化框架中加入一层 Agent 能力。
 
 这条路线的优势很务实。企业不必迁移核心数据，也不必重新验证所有会计、销售和合规流程，就能让员工开始使用 Agent。它的局限同样明显：Agent 更像一个聪明的新界面，业务逻辑的中心仍然是原来的 ERP/CRM。
 

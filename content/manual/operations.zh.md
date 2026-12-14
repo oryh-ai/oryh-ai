@@ -2,7 +2,7 @@
 
 ## 备份
 
-**数据库就是全部状态。** 没有别的要备 —— 没有上传目录、没有独立搜索索引、API 容器里也没有藏着的状态。
+用 PostgreSQL 备份保存工作区业务记录和历史。另行妥善保管部署配置、外部文件和恢复所需的凭据，严格限制数据库备份的访问权限。
 
 ```bash
 docker compose exec -T db pg_dump -U ofbiz -d oryh > oryh-$(date +%F).sql
@@ -40,7 +40,7 @@ docker compose logs -f api
 docker compose logs api | grep -A6 "\[oryh email\]"
 ```
 
-切到 SMTP 之前，先设 `ORYH_BASE_URL`。安全链接 —— 邀请、密码重置 —— 在没有声明规范源的情况下会拒绝发送，因为一个「按请求碰巧从哪个地址进来」拼出来的链接，不是能寄给人的东西。
+启用 SMTP 前，先为共享部署配置 TLS，并把 `ORYH_BASE_URL` 设为对外使用的 HTTPS 源地址。邀请和密码重置链接需要这个地址。控制台邮件日志中包含有效链接，请按敏感资料保管。
 
 <a id="_5"></a>
 
@@ -145,4 +145,6 @@ docker compose down -v         # 停止，并永久删除数据库
 
 ## 反馈问题 {#_8}
 
-Bug 和安全报告提到公开仓库 —— 见那里的 `SECURITY.md`。附上你所在的版本和相关的 `docker compose logs` 输出；**不要贴 API 密钥**。
+普通故障可在 [GitHub Issues](https://github.com/AIE-enginehub/Oryh/issues) 提供版本号、最小复现步骤和脱敏的报错片段。去掉密钥、密码、邀请与重置链接、个人信息和客户数据，不要上传完整启动日志。
+
+疑似漏洞请依照[安全报告说明](https://github.com/AIE-enginehub/Oryh/blob/main/SECURITY.md)，在 GitHub 的 **Security → Report a vulnerability** 私下提交，用模拟数据复现。请勿公开漏洞细节。
