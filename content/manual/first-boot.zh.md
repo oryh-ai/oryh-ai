@@ -8,7 +8,7 @@ API 容器在对外服务之前，会跑一条固定的链：
 alembic upgrade head          # 建库或升级表结构
 bootstrap_db_roles.py         # 建立/刷新受限的运行时角色
 sync_tenant_defaults.py       # 装入预置的默认配置
-ensure_standalone_tenant.py   # 创建那一个工作区 —— 仅当一个都不存在时
+ensure_standalone_tenant.py   # 首次创建工作区，并按设置载入演示数据
 ```
 
 对你有意义的是最后一步。standalone 部署有且只有一个工作区，所以没有注册流程要走：第一次启动直接创建公司、它的第一位管理员，以及一个用于接入 agent 的服务密钥，然后把三样都打印出来。
@@ -26,9 +26,9 @@ docker compose logs api | grep -A6 "standalone workspace created"
 ```text
 ================================================================
   oryh standalone workspace created
-  company:   某某公司
-  console:   sign in as admin@example.com
-  password:  8Kd2mQ-xR4vT9wL   (generated — change it after first sign-in)
+  company:   Northwind Instruments
+  console:   sign in as admin@oryh.local
+  password:  <自动生成的密码>   （首次登录后请修改）
   agent key: oryh_sk_...       (service key for connecting agents)
   This is printed ONCE. Store it now.
 ================================================================
@@ -42,7 +42,7 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 打开 <http://127.0.0.1:8080/>（或你配的 `ORYH_BASE_URL`），用管理员身份登录。如果密码是自动生成的，立刻改掉。
 
-你会看到一个空工作区：没有员工、没有客户、没有单据。这是对的。控制台是用来管理工作区的 —— 干活本身发生在 agent 里，那是[下一步](connect-agent.md)。
+默认工作区是虚拟公司 Northwind Instruments，包含员工、客户、单据和已发布的规则。如果首次启动前设置了 `ORYH_STANDALONE_SEED_SAMPLE=false`，工作区将不含演示数据。下一步是[接入你的 Agent](connect-agent.md)。
 
 ## 如果凭据丢了
 

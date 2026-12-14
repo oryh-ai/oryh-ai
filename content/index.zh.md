@@ -1,22 +1,28 @@
 # ORYH
 
-ORYH 是一套开源 ERP 和 CRM。团队用自然语言写下业务规则，Agent 解读规则并执行流程。
-ORYH 校验权限，记录每笔交易和每次审批。
+**软件记录事实，业务逻辑交给 Agent。**
 
-## 自己把它跑起来
+ORYH 是一套开源 ERP 和 CRM。员工通过自己常用的 AI Agent 处理业务。
 
-**[使用手册](manual/index.md)** 覆盖自托管产品的完整链路：[安装部署](manual/install.md)、
-[取走首次启动只打印一次的凭据](manual/first-boot.md)、[接入 agent](manual/connect-agent.md)、
-[把公司的记录装进去](manual/workspace.md)、以及[长期运维](manual/operations.md)。
+客户下单 12 件，东仓有 8 件，西仓有 10 件。如果公司要求一仓发齐，Agent 会提示单仓库存不足。把规则改成「东仓优先，不足的部分由西仓补发」，Agent 就能提出两张出库单，东仓发 8 件，西仓发 4 件。原订单仍是 12 件。ORYH 校验每次操作的权限，记录实际创建的单据，让你能从出库单追溯到订单。
 
-```bash
-git clone https://github.com/AIE-enginehub/Oryh.git
-cd Oryh
-docker compose up -d --build
-```
+[观看订单演示](https://youtu.be/xmoYj1fPGxQ) · [了解业务规则](design/business-rules.md) · [在 GitHub 查看源码](https://github.com/AIE-enginehub/Oryh)
 
-开源内核以 Apache-2.0 发布于
-[AIE-enginehub/Oryh](https://github.com/AIE-enginehub/Oryh)。
+## 从哪里开始
+
+| 你想做什么 | 第一步 |
+|---|---|
+| 在电脑上体验一家虚拟公司 | [用预构建镜像启动本地试用](manual/install.md)，无需注册托管账号。 |
+| 连接已有的 ORYH 托管账号 | [让 Claude Code 或 Codex 接入工作区](manual/connect-agent.md)。 |
+| 为公司自建 ERP 和 CRM | 跟着[自托管手册](manual/index.md)完成首次启动、人员授权和日常运维。 |
+
+## 让 Agent 查第一张发票 {#first-invoice}
+
+[接入 Agent](manual/connect-agent.md) 后，先让它确认工作区，再查一张单据。
+
+> 我连接的是哪个工作区？找一张还有未收款项的销售发票，告诉我客户名称和未收金额。如果看不到符合条件的发票，请直接说明。不要修改任何记录。
+
+本地试用默认使用 **Northwind Instruments** 演示公司。打开控制台里的发票，核对 Agent 给出的客户和金额。准备接入自己的公司时，先[设置人员、权限和主数据](manual/workspace.md)。
 
 ## 设计说明
 

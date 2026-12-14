@@ -2,38 +2,59 @@
 
 ## 需要什么
 
-- **Docker**，带 Compose v2（`docker compose`，不是 `docker-compose`）。
-- **约 2 GB 内存**，四个服务够用。
-- 一个能访问到端口的机器 —— 默认 `8080`。
-
-没别的了。Postgres、API、控制台、网关全部来自 compose 文件；不需要另外准备数据库、不需要配应用服务器，也不需要装 Node 或 Python 工具链。
+安装 Git 和 Docker，使用 Compose v2 或更高版本。四个核心服务合计需要约 2 GB 内存和一个可用的 8080 端口。以下命令适用于 macOS、Linux 或 WSL。试用本地版无需注册托管账号。
 
 ## 跑起来
+
+### 使用预构建镜像试用 {#prebuilt}
+
+打开一个新终端，在新目录里执行以下命令。源码、API 和控制台使用同一版本，网关只监听本机。要从空工作区开始，请在首次运行 `docker compose up` 前，按下文“第一个工作区”的说明关闭演示数据。
+
+```bash
+git clone --depth 1 --branch v2026.12.12 https://github.com/AIE-enginehub/Oryh.git oryh-trial
+cd oryh-trial
+export ORYH_CONSOLE_PORT=127.0.0.1:8080
+export ORYH_API_IMAGE=ghcr.io/aie-enginehub/oryh-api
+export ORYH_CONSOLE_IMAGE=ghcr.io/aie-enginehub/oryh-console
+export ORYH_API_TAG=v2026.12.12 ORYH_CONSOLE_TAG=v2026.12.12
+docker compose up -d --pull always --no-build --wait
+```
+
+请保留这个终端。换终端时，需要在运行 Compose 之前重新设置上面的环境变量，也可以将这些设置写入 `oryh-trial/.env`。
+
+### 从源码构建 {#from-source}
+
+需要修改代码时，另开终端，用独立目录构建。如果试用环境正在占用 8080 端口，请先停止试用服务。
 
 ```bash
 git clone https://github.com/AIE-enginehub/Oryh.git
 cd Oryh
-docker compose up -d --build
+export ORYH_CONSOLE_PORT=127.0.0.1:8080
+docker compose up -d --build --wait
 ```
 
-首次构建要几分钟，因为 API 和控制台镜像是从源码构建的。之后启动时会自动跑数据库迁移。
+### 检查服务并登录 {#check-services}
 
-启动之后：
+运行 `docker compose ps`，确认四个服务均为 healthy。
+
+| 服务 | 用途 |
+|---|---|
+| `db` | PostgreSQL 16，保存工作区记录。 |
+| `api` | FastAPI，启动时执行数据库迁移并处理请求。 |
+| `console` | 浏览器控制台，展示记录与设置。 |
+| `gateway` | nginx，负责发布本地端口。 |
+
+打开 <http://127.0.0.1:8080/>。默认管理员是 `admin@oryh.local`。在自己的终端里查看[首次启动日志](first-boot.md)，登录后立即修改生成的密码。日志还含有服务密钥，请勿把日志粘贴到聊天或工单中。
 
 ```bash
-docker compose ps
+docker compose logs api | grep -A6 "standalone workspace created"
 ```
 
-四个服务都应当是 healthy。
+## 体验演示工作区 {#demo-workspace}
 
-| 服务 | 是什么 |
-|---|---|
-| `db` | Postgres 16。系统的全部状态都在这里。 |
-| `api` | FastAPI 应用。启动时跑迁移。 |
-| `console` | 静态的浏览器控制台。 |
-| `gateway` | nginx。唯一对外暴露端口的服务。 |
+首次启动默认创建虚拟公司 Northwind Instruments，包含客户、库存、发票和业务规则。[连接本地 Agent](connect-agent.md) 后，可以先查一张发票。需要自动推进审批时，再[配置流程 Agent](operations.md)。
 
-然后打开 <http://127.0.0.1:8080/> —— 但**先别急着登录**。先读[首次启动](first-boot.md)，因为你需要的凭据在刚才启动的过程中已经打进日志里了。
+使用 `docker compose stop` 暂停服务，使用 `docker compose start` 恢复。源码有改动时，可重新执行 `docker compose up -d --build --wait`。重启会保留数据，执行 `docker compose down -v` 会删除数据库卷。
 
 ## 配置
 
@@ -42,7 +63,7 @@ docker compose ps
 ### 对外地址
 
 ```bash
-ORYH_CONSOLE_PORT=8080          # 网关对外暴露的端口
+ORYH_CONSOLE_PORT=127.0.0.1:8080          # 网关对外暴露的端口
 ORYH_BASE_URL=https://oryh.example.com
 ```
 
@@ -50,15 +71,16 @@ ORYH_BASE_URL=https://oryh.example.com
 
 ### 第一个工作区
 
-只在创建工作区的那一次启动时被读取，之后永远失效。
+默认管理员为 `admin@oryh.local`。如果要创建不含演示数据的公司，请在**首次启动前**将以下设置写入 Compose 文件旁的 `.env`，并替换公司名和管理员邮箱。
 
-```bash
-ORYH_STANDALONE_COMPANY_NAME=某某公司
-ORYH_STANDALONE_ADMIN_EMAIL=admin@example.com
-ORYH_STANDALONE_ADMIN_PASSWORD=            # 留空则自动生成
+```dotenv
+ORYH_STANDALONE_SEED_SAMPLE=false
+ORYH_STANDALONE_COMPANY_NAME=示例公司
+ORYH_STANDALONE_ADMIN_EMAIL=admin@acme.example.com
+ORYH_STANDALONE_ADMIN_PASSWORD=
 ```
 
-留空是更好的默认：自动生成的密码只打印一次，也就不可能被提交到任何地方。见[首次启动](first-boot.md)。
+密码留空时系统会自动生成并[仅在首次启动时打印](first-boot.md)。已有工作区不会因修改这些设置而被清空或重建。
 
 ### 语言
 
@@ -80,7 +102,7 @@ ORYH_EMAIL_BACKEND=console      # standalone 的默认值
 ORYH_EMAIL_BACKEND=smtp
 ORYH_SMTP_HOST=smtp.example.com
 ORYH_SMTP_PORT=465
-ORYH_SMTP_SECURITY=tls
+ORYH_SMTP_SECURITY=ssl
 ORYH_SMTP_USER=service@example.com
 ORYH_SMTP_PASSWORD=...
 ORYH_SMTP_FROM=service@example.com

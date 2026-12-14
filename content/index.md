@@ -1,25 +1,41 @@
 # ORYH
 
-ORYH is an open-source ERP and CRM. Teams write their business rules in plain
-language. Agents interpret those rules and run workflows. ORYH checks permissions
-and keeps a record of each transaction and approval.
+**ORYH records business facts. Your agent applies the business rules.**
 
-## Running it yourself
+ORYH is an open-source ERP and CRM for teams that work through AI agents.
 
-The **[user manual](manual/index.md)** covers the self-hosted product end to
-end: [install it](manual/install.md), [take the credentials printed on first
-boot](manual/first-boot.md), [connect an agent](manual/connect-agent.md),
-[load the company's records](manual/workspace.md), and [keep it
-running](manual/operations.md).
+An order for 12 units arrives. The east warehouse has 8 in stock and the west
+warehouse has 10. A rule that requires a single shipment makes the agent flag
+the shortage. Change the rule to “Use the east warehouse first, then send the
+balance from the west.” The agent can now propose two shipments, 8 and 4.
+The order still says 12. ORYH checks permissions and records each authorized
+action so you can trace the shipments back to the order.
 
-```bash
-git clone https://github.com/AIE-enginehub/Oryh.git
-cd Oryh
-docker compose up -d --build
-```
+[Watch the order walkthrough](https://youtu.be/xmoYj1fPGxQ) ·
+[Read about business rules](design/business-rules.md) ·
+[View the source on GitHub](https://github.com/AIE-enginehub/Oryh)
 
-The open core is Apache-2.0 at
-[AIE-enginehub/Oryh](https://github.com/AIE-enginehub/Oryh).
+<a id="running-it-yourself"></a>
+
+## Start here
+
+| What you want to do | Where to start |
+|---|---|
+| Explore a fictional company on your computer | [Run the local trial](manual/install.md) with prebuilt Docker images. No hosted account is required. |
+| Use an existing ORYH account | [Connect Claude Code or Codex](manual/connect-agent.md) to your hosted workspace. |
+| Set up your own ERP and CRM | Follow the [self-hosting manual](manual/index.md) from first boot through daily operations. |
+
+## Try a read-only question
+
+After you [connect your agent](manual/connect-agent.md), ask it to check the
+workspace before it looks up any records.
+
+> Which workspace am I connected to? Show one open invoice, its customer and
+> the outstanding amount. If none is visible, say so. Do not change anything.
+
+The local trial includes **Northwind Instruments**. Compare the answer with
+the invoice in the console. For your own company, start with
+[people, access and master data](manual/workspace.md).
 
 ## Design notes
 

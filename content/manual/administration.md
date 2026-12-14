@@ -80,6 +80,12 @@ because the hosted flow agent drives them and ignores audience. They stay out
 of every person's bundle by default; name a person on one only to let them
 take a flow over by hand.
 
+Before issuing a replacement bundle, check the [device flow](../design/device-flow.md).
+In `v2026.12.12`, an administrator issuing a personal bundle invalidates the
+user's previous active keys. A device downloading its own bundle keeps its
+key. On installations with `scripts/oryh_connect.py`, neither download
+rotates credentials. Revoke any exposed device in **Access credentials**.
+
 Access credentials is where you issue an agent key without needing the
 bootstrap key from first boot, and where you disable one that leaked. A key
 can be unusable for reasons that are not about the key — its user is disabled,

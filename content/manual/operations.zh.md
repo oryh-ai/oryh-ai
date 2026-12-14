@@ -8,28 +8,29 @@
 docker compose exec -T db pg_dump -U ofbiz -d oryh > oryh-$(date +%F).sql
 ```
 
-恢复到一个空库：
+恢复时，请使用独立的空数据库卷，保留原数据库和备份。只启动 `db` 服务，等数据库就绪后导入备份，再启动应用。先启动整套服务会在恢复前创建一个新工作区。将文件名换成实际备份文件名。
 
 ```bash
+docker compose up -d --wait db
 docker compose exec -T db psql -U ofbiz -d oryh < oryh-2026-08-29.sql
+docker compose up -d --wait
 ```
 
-每次升级前做一份。在真正需要之前，先试一次恢复。
+全新数据库可能提示授权所需的 `oryh_app` 角色尚不存在。API 首次启动时会创建该角色并重新授予权限。检查应用日志，确认识别到了恢复的工作区，再核对记录。
 
 ## 升级
 
+先备份并验证恢复流程。如果旧数据库中保留着库存快照，请先阅读[库存快照迁移说明](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/development/retire-inventory-snapshots.md)。旧表还有数据时，迁移会停止。
+
+以下命令适用于跟踪分支的源码部署。固定到发布标签的试用环境升级时，请确保 Compose 文件、API 镜像和控制台镜像来自同一目标版本。
+
 ```bash
 git pull
-docker compose up -d --build
-```
-
-迁移在启动时执行且是幂等的，所以同版本重启是空操作。升级后的第一次启动，盯一下 API 日志：
-
-```bash
+docker compose up -d --build --wait
 docker compose logs -f api
 ```
 
-`ensure_standalone_tenant` 每次启动都会跑，并报告工作区已存在。**这一行是正常的** —— 它意味着引导脚本正确地拒绝了去动一个正在用的工作区。
+应用启动时会执行数据库迁移。看到 `ensure_standalone_tenant` 提示工作区已存在，表示引导脚本保留了已有数据。
 
 ## 邮件
 
@@ -41,31 +42,75 @@ docker compose logs api | grep -A6 "\[oryh email\]"
 
 切到 SMTP 之前，先设 `ORYH_BASE_URL`。安全链接 —— 邀请、密码重置 —— 在没有声明规范源的情况下会拒绝发送，因为一个「按请求碰巧从哪个地址进来」拼出来的链接，不是能寄给人的东西。
 
-## 无人值守的流程驱动（可选）
+<a id="_5"></a>
 
-默认关闭。它用**你自己的** agent 运行时和**你自己的**模型密钥来驱动队列；系统不替你提供任何一样。
+## 启动流程 Agent（可选） {#run-the-flow-runner}
+
+Flow Runner 是自动推进审批的服务端 Agent。Compose 的 `flow-runner` 配置会启动第五个服务，镜像已包含 Pi 运行时。请先[启动四个核心服务](install.md)并确认工作区可用。
+
+### 1. 配置工作区和模型
+
+在**访问凭证**中签发专用服务密钥，或使用[首次启动](first-boot.md)时保存的工作区服务密钥。用它作为 `X-API-Key` 请求头访问 `GET /api/v1/tenant`，返回的 `data.id` 是工作区 ID。
+
+把下面两个 JSON 文件放在代码仓库之外的私有目录，并确保容器内的 UID 10001 能够读取。请勿把真实密钥写入版本库或发给 Agent。
+
+`flow-runner-credentials.json` 指定要处理的工作区。
+
+```json
+[{"tenant_id": "<工作区 ID>", "api_key": "<工作区服务密钥>"}]
+```
+
+`flow-runner-provider.json` 保存模型提供商所需的密钥。下面以 Anthropic 为例。
+
+```json
+{"ANTHROPIC_API_KEY": "<模型密钥>"}
+```
+
+在 Compose 文件旁的 `.env` 里填写文件的实际路径和已开通的模型。
+
+```dotenv
+ORYH_RUNNER_CREDENTIALS_HOST_FILE=/absolute/path/to/flow-runner-credentials.json
+ORYH_RUNNER_PROVIDER_HOST_FILE=/absolute/path/to/flow-runner-provider.json
+ORYH_RUNNER_PI_BINARY=pi
+ORYH_RUNNER_PI_PROVIDER=anthropic
+ORYH_RUNNER_PI_MODEL=<模型 ID>
+```
+
+如果只想检查轮询，可将 `ORYH_RUNNER_PI_BINARY` 留空，提供商文件填 `{}`。此时可以记录轮询情况，不调用模型，也不推进单据。
+
+### 2. 先配置一条流程
+
+以销售报价为例，为审批人关联员工档案，在[业务规则](../design/business-rules.md)中发布该类单据的 `approval_flow`。规则需要在测试日期生效，并能定位实际审批人。
+
+公开版需要工作区提供负责推进流程的技能。可让管理员的 Agent 使用 `oryh-skill-author` 编写技能，或导入已有技能。技能元数据需要匹配推进权限，例如 `required_capability: quotation.advance`。在指令中写明怎样读取审批规则、选择审批人并调用 ORYH API。
+
+如需导入本地技能目录，请替换下面的目录，并先把 `TENANT_ID` 设为实际工作区 ID。
 
 ```bash
-docker compose --profile flow-runner up -d
+docker compose exec api mkdir -p /tmp/oryh-workflow-skill
+docker compose cp ./my-flow-skill/. api:/tmp/oryh-workflow-skill/
+docker compose exec api python scripts/import_skill.py /tmp/oryh-workflow-skill --tenant-id "$TENANT_ID"
 ```
 
-它需要你在 `docker-compose.yml` 旁边放两个文件。两者都以只读挂载，模型密钥每次运行时重新读取，并且只传给 agent 子进程。
+创建或导入技能后，运行 `docker compose exec api python scripts/sync_tenant_defaults.py`。在控制台的**流程 Agent**页面检查是否有启用的订阅，并核对单据类型 `entity_type` 和驱动技能 `driver_skill`。
 
-`flow-runner-credentials.json`——驱动哪个工作区，用一把服务密钥（首次启动那把就行；`GET /api/v1/tenant` 返回工作区 id）：
+### 3. 验证单据是否推进
 
-```json
-[{"tenant_id": "<工作区 id>", "api_key": "<服务密钥>"}]
+在源码部署中启动并检查服务。
+
+```bash
+docker compose --profile flow-runner up -d --build --wait
+docker compose --profile flow-runner ps
+docker compose --profile flow-runner logs --tail=100 flow-runner
 ```
 
-`flow-runner-provider.json`——你的 agent 运行时读取模型凭据的环境变量，一个扁平对象；跑 stub adapter 时写 `{}`：
+启用模型后，在日志里检查 `adapter=pi` 和工作区处理记录。提交一张符合订阅条件、尚无待审批任务的测试单据，再核对单据上的实际任务、指派人或状态变化。
 
-```json
-{"ANTHROPIC_API_KEY": "<你的密钥>"}
-```
+若没有推进，请检查工作区 ID、服务密钥、订阅筛选条件、审批规则生效日期和单据类型。执行失败时，再查看运行记录和日志里的技能或模型授权错误。
 
-先把 `ORYH_RUNNER_PI_BINARY` 留空，用桩适配器观察它的行为，再决定要不要花模型调用。**没有装任何流程技能时不存在订阅，所以它会一直空转** —— 那是预期中的静止状态，不是故障。
+仅暂停自动推进时，执行 `docker compose --profile flow-runner stop flow-runner`。
 
-## 排障
+## 排障 {#_6}
 
 **某个服务不 healthy。**
 
@@ -77,7 +122,7 @@ docker compose logs gateway
 
 API 自己的健康端点是 `/healthz`，网关的是 `/_health`。
 
-**控制台打开了但什么都不work。** 通常是 API 还在跑迁移，或者迁移失败了。`docker compose logs api` 会说是哪一种。
+**能打开控制台，但无法读取数据。** 通常是 API 还在跑迁移，或者迁移失败了。`docker compose logs api` 会说是哪一种。
 
 **邮件里的链接指向错误的主机。** 设 `ORYH_BASE_URL` 然后重启 API。
 
@@ -89,7 +134,7 @@ API 自己的健康端点是 `/healthz`，网关的是 `/_health`。
 
 **端口被占了。** 设 `ORYH_CONSOLE_PORT` 然后重启。
 
-## 删除
+## 删除 {#_7}
 
 ```bash
 docker compose down            # 停止；数据卷保留
@@ -98,6 +143,6 @@ docker compose down -v         # 停止，并永久删除数据库
 
 第二条不可恢复。没有软删除，也没有第二份副本。
 
-## 反馈问题
+## 反馈问题 {#_8}
 
 Bug 和安全报告提到公开仓库 —— 见那里的 `SECURITY.md`。附上你所在的版本和相关的 `docker compose logs` 输出；**不要贴 API 密钥**。

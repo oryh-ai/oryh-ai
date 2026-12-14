@@ -9,16 +9,22 @@ directory, no separate search index, no state hidden in the API container.
 docker compose exec -T db pg_dump -U ofbiz -d oryh > oryh-$(date +%F).sql
 ```
 
-Restore into an empty database. Start only `db` on a fresh volume: starting
-the whole stack would run first boot and create a new workspace before the
-restore. Then start the rest, which migrates the restored schema forward if
-the backup is older:
+Restore into an empty database on a **separate, fresh volume**. Keep the
+original database and backup intact. Bring up only `db` in the new Compose
+project and wait for it to report healthy before importing the backup.
+Replace the example filename with your own. Start the remaining services
+after the import so first boot sees the restored workspace.
 
 ```bash
-docker compose down -v      # -v DELETES the current database volume
 docker compose up -d db
+docker compose ps db
+```
+
+Once `db` is healthy, restore the backup and start the application.
+
+```bash
 docker compose exec -T db psql -U ofbiz -d oryh < oryh-2026-08-29.sql
-docker compose up -d
+docker compose up -d --wait
 ```
 
 The restore prints `ERROR:  role "oryh_app" does not exist` for every grant
@@ -30,9 +36,13 @@ Take one before every upgrade. Test a restore before you need one.
 
 ## Upgrade
 
-Before upgrading an existing database, check whether it still contains
-inventory snapshots. The retirement migration refuses to drop the table
-while it contains rows. [Inventory snapshot retirement guide](https://github.com/AIE-enginehub/Oryh/blob/main/docs/development/retire-inventory-snapshots.md).
+Back up the database. If it still contains legacy inventory snapshots, follow
+the [inventory snapshot retirement guide](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/development/retire-inventory-snapshots.md)
+before upgrading. The migration stops if the legacy table contains rows.
+
+The following commands apply to a source checkout on a branch. A trial pinned
+to a release tag does not track a branch. When upgrading a tagged installation,
+match the Compose checkout and both image tags to the target release.
 
 ```bash
 git pull
@@ -143,6 +153,9 @@ in the console, or `GET /api/v1/flow-subscriptions?enabled=true`, for an enabled
 subscription with the expected `entity_type` and `driver_skill`.
 
 ### 3. Start the service and verify a document advances
+
+Run these commands from the [source checkout](install.md#build-from-source)
+with the matching workspace configuration.
 
 ```bash
 docker compose --profile flow-runner up -d --build --wait

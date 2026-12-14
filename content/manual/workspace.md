@@ -1,7 +1,9 @@
 # Set up the workspace
 
-A new workspace holds nothing. This page is the order in which to fill it, and
-what each piece is actually for.
+In the Northwind Instruments trial, inspect the sample people and rules before
+changing anything. For your own company, use a separate deployment and
+[disable the sample data before first boot](install.md#the-first-workspace).
+Set up people, access, master data and rules in that order.
 
 Almost all of it can be done by asking an administrator's agent rather than by
 clicking — `oryh-master-data` loads products, vendors and customers,
