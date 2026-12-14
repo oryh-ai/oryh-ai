@@ -2,7 +2,7 @@
 # Edit those, not this file.
 site_name: ORYH
 site_description: An AI-native OA/BPM platform where the business logic lives in agents.
-site_url: https://oryh-ai.github.io/oryh-ai/
+site_url: https://docs.oryh.ai/
 repo_url: https://github.com/AIE-enginehub/Oryh
 repo_name: AIE-enginehub/Oryh
 copyright: Apache-2.0 · ORYH is a trademark of its owner — see TRADEMARK.md
@@ -107,10 +107,10 @@ plugins:
       writing/an-ontology-ages-from-the-day-its-built.md: writing/ontology/an-ontology-ages-from-the-day-its-built.md
       writing/facts-before-relationship-labels.md: writing/ontology/facts-before-relationship-labels.md
       writing/if-we-cant-get-objects-right-why-build-ontology.md: writing/ontology/if-we-cant-get-objects-right-why-build-ontology.md
-      zh/writing/ontology-is-not-the-foundation-of-enterprise-ai.md: https://oryh-ai.github.io/oryh-ai/zh/writing/ontology/ontology-is-not-the-foundation-of-enterprise-ai/
-      zh/writing/an-ontology-ages-from-the-day-its-built.md: https://oryh-ai.github.io/oryh-ai/zh/writing/ontology/an-ontology-ages-from-the-day-its-built/
-      zh/writing/facts-before-relationship-labels.md: https://oryh-ai.github.io/oryh-ai/zh/writing/ontology/facts-before-relationship-labels/
-      zh/writing/if-we-cant-get-objects-right-why-build-ontology.md: https://oryh-ai.github.io/oryh-ai/zh/writing/ontology/if-we-cant-get-objects-right-why-build-ontology/
+      zh/writing/ontology-is-not-the-foundation-of-enterprise-ai.md: https://docs.oryh.ai/zh/writing/ontology/ontology-is-not-the-foundation-of-enterprise-ai/
+      zh/writing/an-ontology-ages-from-the-day-its-built.md: https://docs.oryh.ai/zh/writing/ontology/an-ontology-ages-from-the-day-its-built/
+      zh/writing/facts-before-relationship-labels.md: https://docs.oryh.ai/zh/writing/ontology/facts-before-relationship-labels/
+      zh/writing/if-we-cant-get-objects-right-why-build-ontology.md: https://docs.oryh.ai/zh/writing/ontology/if-we-cant-get-objects-right-why-build-ontology/
 markdown_extensions:
 - admonition
 - attr_list
