@@ -5,7 +5,7 @@
 | Use | Credential | Handling |
 |---|---|---|
 | Person using hosted MCP | Browser-authorized OAuth session | Check the company and account before consent. Disconnect a client you no longer use. |
-| Local agent | Device authorization for the employee | Install the bootstrap from that deployment. In `v2026.12.12`, protect the entire personal bundle as a secret. |
+| Local agent | Device authorization for the employee | Install the bootstrap from that deployment. Protect the private credential profile on `v2026.12.15.1` and the entire personal bundle on `v2026.12.12`. |
 | Unattended runner | Dedicated workspace service credential and model provider secret | Keep both outside source control and chat. Restrict file access to the operator and runtime. |
 
 Service credentials may have broad workspace access, including payroll. Use an individual account for day-to-day work. Check actual grants when assigning a runner.

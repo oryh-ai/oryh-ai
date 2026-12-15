@@ -58,7 +58,7 @@ unzip -l oryh-connect.zip
 工作区会根据[你的权限和技能分发范围](../design/capabilities-skills-api.md)选择技能。引导包不含密钥。授权后生成的**个人技能包**按版本处理凭据。
 
 - **公开版 `v2026.12.12`** 的个人技能文件可能包含设备密钥，请妥善保管整个目录。
-- **带有 `scripts/oryh_connect.py` 的版本**由本地程序把设备凭据保存到技能目录之外。升级旧设备前，请先阅读[设备授权与迁移说明](../design/device-flow.md)。
+- **公开版 `v2026.12.15.1`** 的个人技能包不含设备密钥。连接脚本 `scripts/oryh_connect.py` 把凭据保存在技能目录之外。同步技能不会改变设备授权。升级旧设备前，请先阅读[设备授权与迁移说明](../design/device-flow.md)。
 
 ## 检查连接 {#check-the-connection}
 

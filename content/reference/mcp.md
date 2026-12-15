@@ -18,4 +18,4 @@ The server handles JSON-RPC requests over HTTP. Tools dispatch through the same 
 
 Check the workspace before continuing. If a prompt is missing, check audience, permissions and client prompt support. After changing accounts, refresh the client session and repeat the identity check. For a local skill installation, use [device authorization](../design/device-flow.md).
 
-[Server implementation](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/app/api/mcp.py)
+[Server implementation](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.15.1/app/api/mcp.py)

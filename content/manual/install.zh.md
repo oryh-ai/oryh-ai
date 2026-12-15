@@ -11,16 +11,20 @@
 打开一个新终端，在新目录里执行以下命令。源码、API 和控制台使用同一版本，网关只监听本机。要从空工作区开始，请在首次运行 `docker compose up` 前，按下文“第一个工作区”的说明关闭演示数据。
 
 ```bash
-git clone --depth 1 --branch v2026.12.12 https://github.com/AIE-enginehub/Oryh.git oryh-trial
-cd oryh-trial
-export ORYH_CONSOLE_PORT=127.0.0.1:8080
-export ORYH_API_IMAGE=ghcr.io/aie-enginehub/oryh-api
-export ORYH_CONSOLE_IMAGE=ghcr.io/aie-enginehub/oryh-console
-export ORYH_API_TAG=v2026.12.12 ORYH_CONSOLE_TAG=v2026.12.12
+git clone --depth 1 --branch v2026.12.15.1 https://github.com/AIE-enginehub/Oryh.git oryh-trial &&
+cd oryh-trial && (
+cat > .env <<'EOF'
+ORYH_CONSOLE_PORT=127.0.0.1:8080
+ORYH_API_IMAGE=ghcr.io/aie-enginehub/oryh-api
+ORYH_CONSOLE_IMAGE=ghcr.io/aie-enginehub/oryh-console
+ORYH_API_TAG=v2026.12.15.1
+ORYH_CONSOLE_TAG=v2026.12.15.1
+EOF
 docker compose up -d --pull always --no-build --wait
+)
 ```
 
-请保留这个终端。换终端时，需要在运行 Compose 之前重新设置上面的环境变量，也可以将这些设置写入 `oryh-trial/.env`。
+镜像名、版本和本机端口已写入 `oryh-trial/.env`。换终端后进入这个目录即可继续操作。终端里已导出的同名环境变量优先级更高。可用 `docker compose config --images` 和 `docker compose port gateway 8080` 核对版本和地址。如需从源码构建，请使用另一个目录。
 
 ### 从源码构建 {#from-source}
 
@@ -29,7 +33,7 @@ docker compose up -d --pull always --no-build --wait
 ```bash
 git clone https://github.com/AIE-enginehub/Oryh.git
 cd Oryh
-export ORYH_CONSOLE_PORT=127.0.0.1:8080
+printf '%s\n' ORYH_CONSOLE_PORT=127.0.0.1:8080 >> .env
 docker compose up -d --build --wait
 ```
 
@@ -44,7 +48,7 @@ docker compose up -d --build --wait
 | `console` | 浏览器控制台，展示记录与设置。 |
 | `gateway` | nginx，负责发布本地端口。 |
 
-打开 <http://127.0.0.1:8080/>。默认管理员是 `admin@oryh.local`。在自己的终端里查看[首次启动日志](first-boot.md)，登录后立即修改生成的密码。日志还含有服务密钥，请勿把日志粘贴到聊天或工单中。
+打开 <http://127.0.0.1:8080/>。默认管理员是 `admin@oryh.local`。在自己的终端里查看[首次启动日志](first-boot.md)，登录后在总览页点击**修改密码**。日志还含有服务密钥，请勿把日志粘贴到聊天或工单中。
 
 ```bash
 docker compose logs api | grep -A6 "standalone workspace created"
@@ -52,13 +56,17 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 ## 体验演示工作区 {#demo-workspace}
 
-首次启动默认创建虚拟公司 Northwind Instruments，包含客户、库存、发票和业务规则。[连接本地 Agent](connect-agent.md) 后，可以先查一张发票。需要自动推进审批时，再[配置流程 Agent](operations.md)。
+打开 <http://127.0.0.1:8080/openapi.json>，核对 `info.version`。本次预构建试用应显示 `2026.12.15.1`。如果 PostgreSQL 报错 `No space left on device`，请同时检查 Docker 虚拟磁盘和宿主机的可用空间。
+
+首次启动默认创建虚拟公司 Northwind Instruments，总览页会显示 **3 条业务记录**。点击**查看示例发票**，核对 Cascade Marine Lab 的发票 `INV-000001`，未结金额应为 **7,400 美元**。返回总览页[接入智能体](connect-agent.md)，展开**试做一张报价**，先做只读推演。保存草稿后，可点击报价列表的**刷新**，或保持页面可见，等待最多 15 秒。
+
+需要自动推进审批时，再[配置流程 Agent](operations.md#run-the-flow-runner)。
 
 使用 `docker compose stop` 暂停服务，使用 `docker compose start` 恢复。源码有改动时，可重新执行 `docker compose up -d --build --wait`。重启会保留数据，执行 `docker compose down -v` 会删除数据库卷。
 
 ## 配置
 
-配置放在 compose 文件旁边的 `.env` 里。每一项都有能用的默认值，所以试用性质的部署完全可以不写 `.env`。`.env.example` 列了全集，下面这些是真实部署会用到的。
+配置放在 compose 文件旁边的 `.env` 里。预构建镜像试用通过 `.env` 固定镜像版本和本机地址。`.env.example` 列了全集，下面这些是真实部署会用到的。
 
 ### 对外地址
 

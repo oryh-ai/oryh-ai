@@ -10,7 +10,7 @@
 
 托管 MCP 通过浏览器 OAuth 登录，见[接入说明](../manual/connect-agent.md)。如果使用下载的技能，先运行 `unzip -l oryh-connect.zip` 检查引导包。
 
-| 操作 | [公开版 v2026.12.12](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/device-flow.md) | 附带 `scripts/oryh_connect.py` 的部署 |
+| 操作 | [公开版 v2026.12.12](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/device-flow.md) | 公开版 v2026.12.15.1（含 `scripts/oryh_connect.py`） |
 |---|---|---|
 | 下载公共引导包 | 不含个人密钥 | 不含个人密钥 |
 | 安装个人技能包 | 文件可能带设备密钥，整个目录都要保密 | 凭据保存在单独的私有文件 |
@@ -20,16 +20,16 @@
 <a id="distribution-how-people-get-the-bootstrap-skill"></a>
 <a id="the-approval-page"></a>
 
-## 公开版连接步骤
+## 旧版连接步骤（v2026.12.12）
 
 1. 从目标部署的 `/web/connect` 或 `GET /api/v1/connect-skill` 取得引导包。安装后让 `oryh-connect` 连接本设备。
 2. 技能调用 `POST /api/v1/auth/device/start`。设备代码留在本机。本人在浏览器检查站点、设备名和短码，匹配后授权。
 3. `POST /api/v1/auth/device/token` 返回等待、拒绝、过期或已批准。获批凭据只交付一次。若响应丢失，重新发起授权并撤销未使用的设备。
 4. 下载 `GET /api/v1/my/skill-bundle` 后核对当前身份与公司。后续用 `oryh-skill-sync` 同步。授权新设备不会主动撤销其他设备，丢失设备要在**设置与自动化 → 访问凭证**中明确撤销。
 
-## 仅适用于附带连接脚本的部署 {#the-flow}
+## 在 v2026.12.15.1 中连接设备 {#the-flow}
 
-以下命令不随上述公开版提供。只有确认引导包内有 `scripts/oryh_connect.py` 才继续。在解压的连接目录运行 `python3 scripts/oryh_connect.py`。脚本读取 `connection.json`，完成浏览器授权和轮询，核对 `GET /auth/me`，先暂存技能包并验证私有凭据，最后替换对应安装。非本机地址使用 HTTPS。
+从目标部署的 `/web/connect` 下载引导包，确认其中包含 `scripts/oryh_connect.py`。在解压的连接目录运行 `python3 scripts/oryh_connect.py`。脚本读取 `connection.json`，完成浏览器授权和轮询，核对 `GET /auth/me`，先暂存技能包并验证私有凭据，最后替换对应安装。非本机地址使用 HTTPS。
 
 ## 同时服务两家公司 {#two-employers-one-agent}
 

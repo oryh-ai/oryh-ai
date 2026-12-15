@@ -40,7 +40,7 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 ## 登录
 
-打开 <http://127.0.0.1:8080/>（或你配的 `ORYH_BASE_URL`），用管理员身份登录。如果密码是自动生成的，立刻改掉。
+打开 <http://127.0.0.1:8080/>（或你配的 `ORYH_BASE_URL`），用管理员身份登录。打开**修改密码**，输入当前密码并确认新密码。其他登录会话会失效。如果旧版本没有此入口，请按下文说明使用重置链接。
 
 默认工作区是虚拟公司 Northwind Instruments，包含员工、客户、单据和已发布的规则。如果首次启动前设置了 `ORYH_STANDALONE_SEED_SAMPLE=false`，工作区将不含演示数据。下一步是[接入你的 Agent](connect-agent.md)。
 

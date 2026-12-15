@@ -50,7 +50,7 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
 ## 设计说明
 
-操作指南以[公开版 v2026.12.12](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.12) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
+操作指南以[公开版 v2026.12.15.1](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.15.1) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
 
 <a id="_4"></a>
 <a id="fde"></a>

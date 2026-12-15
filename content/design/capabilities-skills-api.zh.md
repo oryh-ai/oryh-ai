@@ -16,9 +16,9 @@
 
 工作区自己的服务密钥可以绕过普通角色检查并接触敏感记录，只应用于可信自动化和恢复。托管流程代理是另一种身份，有固定授权并记录经办来源。自托管版要单独[配置流程代理](../manual/operations.md#run-the-flow-runner)。
 
-## v2026.12.12 技能分发条件 {#system-capability-api-skill-map}
+## v2026.12.15.1 技能分发条件 {#system-capability-api-skill-map}
 
-下表来自[公开版 39 个技能的声明](https://github.com/AIE-enginehub/Oryh/tree/v2026.12.12/skills)。多个备选权限满足其一即可通过该项检查。“无声明”仍需遵守受众、认证和接口要求。公共引导包可在登录前下载。
+下表来自[公开版 39 个技能的声明](https://github.com/AIE-enginehub/Oryh/tree/v2026.12.15.1/skills)。多个备选权限满足其一即可通过该项检查。“无声明”仍需遵守受众、认证和接口要求。公共引导包可在登录前下载。
 
 | 技能 | 声明的分发条件 |
 |---|---|
@@ -70,10 +70,11 @@
 | `GET /inventory-items` | `inventory.read` 或包含读取能力的 `shipment.manage` 等权限。库存调整需要 `inventory.manage`。 |
 | `POST /shipments/{id}/post-stock` | `shipment.manage`，也包含在 `inventory.manage` 中。重试前核对过账时间。 |
 | `POST /purchase-orders/{id}/receive` | `purchase_order.manage`。不要再用物流记录重复入库。 |
+| `POST /attachments` | 持有 `expense.submit_own`、`purchase.submit_own`、`purchase_order.manage`、`quotation.submit_own`、`order.submit_own`、任一范围的 `invoice.manage`、`payment.record`、`policy.manage`、`master_data.manage` 或 `contract.manage` 之一即可上传。读取附件请使用所属记录的附件接口。直接访问 `GET /attachments/{id}/content` 需要 `users.manage`。 |
 | 起草和发布 `/business-rules` | 制度起草用 `policy.manage`，发布用 `policy.publish`，其余三类用 `workflows.publish`。 |
 | `POST /approval-records` | `approval.record` 记录审批决定。另行推进报价状态需要 `quotation.advance`。 |
 | `POST /journal-entries` 与 `POST /accounting-periods/close` | 分别需要 `ledger.post` 和 `period.close`，查报表需要 `ledger.read`。 |
-| `GET /store-daily-reports` 及对应写入 | 本版使用 `order.read_all` 或同等读取权限查询，`order.submit_own` 写入。部署已提供 `store_report.record` 时按该版本核对。 |
+| `GET /store-daily-reports` 及对应写入 | `store_report.record` 可读取和记录日报。拥有全部销售订单读取权限的用户也可读取日报。仅有 `order.submit_own` 无法写入日报。 |
 
 个人单据按归属、审批分派或所属类别的 `read_all` 判断可见范围。共享记录按类别检查。汇总技能也受读取范围约束。查看他人工资条需要 `payroll.read`。
 

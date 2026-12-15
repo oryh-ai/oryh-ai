@@ -20,9 +20,37 @@ docker compose up -d --wait
 
 ## 升级
 
-先备份并验证恢复流程。如果旧数据库中保留着库存快照，请先阅读[库存快照迁移说明](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/docs/development/retire-inventory-snapshots.md)。旧表还有数据时，迁移会停止。
+先备份并验证恢复流程。如果旧数据库中保留着库存快照，请先阅读[库存快照迁移说明](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.15.1/docs/development/retire-inventory-snapshots.md)。旧表还有数据时，迁移会停止。
 
-以下命令适用于跟踪分支的源码部署。固定到发布标签的试用环境升级时，请确保 Compose 文件、API 镜像和控制台镜像来自同一目标版本。
+### 升级预构建镜像到 v2026.12.15.1
+
+从 `v2026.12.15` 升级时，数据库版本保持在 `0138`。备份后按下方步骤更新镜像，保留原有数据库和设备凭据。
+
+#### 从 v2026.12.12 升级前的额外检查
+
+暂停写入和自动化任务，先将备份恢复到隔离环境并演练升级。API 启动时会从 `0135` 依次执行三项迁移。
+
+- **0136 库存调拨**。核对同一调拨行、同一库存位置和同一方向上的重复过账。重复记录会阻止唯一索引创建，仅做反向调整无法消除重复键。
+- **0137 调拨申请**。原 `fulfilled_quantity` 必须等于所有关联调拨行的数量之和。没有关联行时应为零。先核对原始记录并解决差异。
+- **0138 门店日报**。核对缺少 `store_id` 的日报。去掉首尾空格后的名称或编码必须在该租户内唯一匹配门店，且同店同日不能冲突。无法匹配时请与数据负责人确认，保留所有修订。
+
+检查失败时保留原始记录，解决差异后重新演练。禁止跳过迁移或直接标记版本。回退时一并恢复升级前的备份、代码与镜像。
+
+#### 更新镜像
+
+使用原有的 Compose 项目和数据库卷。在原目录保留本地配置，将 `.env` 中的 `ORYH_API_TAG`、`ORYH_CONSOLE_TAG` 和选用的 `ORYH_RUNNER_TAG` 设为 `v2026.12.15.1`。核对[镜像名称](https://github.com/AIE-enginehub/Oryh#running-it)，清除终端中覆盖这些配置的旧变量。
+
+```bash
+git fetch origin tag v2026.12.15.1
+git switch --detach v2026.12.15.1
+docker compose up -d --pull always --no-build --wait
+```
+
+恢复写入前确认 `/openapi.json` 中的 API 版本为 `2026.12.15.1`，核对一张已有发票的列表和详情金额。从 `v2026.12.12` 升级时，还应核对调拨与日报，改用 `store_id` 或 `store_code` 记录日报，确认 `store_report.record` 权限，刷新 MCP 工具列表，改用 `oryh_read` 和带幂等键的 `oryh_write`。[迁移旧设备技能包](../design/device-flow.md#migration-and-revocation)后，验证工作区和只读请求，再停用旧密钥。恢复流程 Agent 前先检查凭据文件。
+
+### 从源码升级
+
+以下命令适用于跟踪分支的源码部署。
 
 ```bash
 git pull

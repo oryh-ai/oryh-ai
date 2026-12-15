@@ -52,7 +52,7 @@ Compare the answer with the document in the console. Learn [what counts as a fac
 
 ## Design notes
 
-The guides cover the [v2026.12.12 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.12) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
+The guides cover the [v2026.12.15.1 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.15.1) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
 
 <a id="ontology-essays"></a>
 <a id="fde-essays"></a>

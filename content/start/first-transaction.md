@@ -22,4 +22,20 @@ Only after checking the preview, ask the agent to proceed.
 
 Verify the saved document has one line, quantity two, the expected total and status `draft`. With console access, compare **Business data → Business objects**. If the response timed out, search before retrying. The draft remains in the trial.
 
+## 4. Check what changes at the approval threshold
+
+> Compare 8% and 9% discounts on these two kits. Show the resulting totals,
+> the reviewers and the effective policy and approval flow versions. Leave
+> the draft untouched. Do not submit or send anything.
+
+With the original USD 2,500 price and no other adjustments, the sample
+`SALES-DISC-01` policy and quotation approval flow (both v1) give these results.
+
+| Discount | Total | Reviewers |
+|---|---:|---|
+| 8% | USD 2,300 | Daniel Cho |
+| 9% | USD 2,275 | Operations and finance |
+
+The draft should still show USD 2,500. If the rules changed, check their effective versions.
+
 Continue with [the order example](../scenarios/sales.md) or learn [what the system records](../concepts/facts.md).

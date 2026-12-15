@@ -18,4 +18,4 @@ ORYH 在部署源地址的 `/mcp` 提供 Streamable HTTP 端点。托管地址�
 
 核对工作区再继续。找不到提示时，检查分发对象、角色权限，以及客户端是否支持提示。切换账号后刷新会话，重新确认身份。要安装本地技能，参阅[设备授权](../design/device-flow.md)。
 
-[服务端实现](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.12/app/api/mcp.py)
+[服务端实现](https://github.com/AIE-enginehub/Oryh/blob/v2026.12.15.1/app/api/mcp.py)
