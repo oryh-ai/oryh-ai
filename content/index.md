@@ -19,11 +19,11 @@ ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH
 
 <div class="grid cards" markdown>
 
--   **Submit a quotation with Claude Code**
+-   **Change one sentence with one agent**
 
-    Install an isolated lab. Choose your own agent or Flow Runner. Change one sentence in the rule and see who gets the next USD 100 quote.
+    Use the default Docker company. Route two USD 100 quotes and compare the rule and reviewer on each task.
 
-    [Follow the approval →](start/first-workflow.md) · [Replay without keys](concepts/flow-runner.md#offline-replay)
+    [Compare the tasks →](start/first-workflow.md) · [Replay without keys](concepts/flow-runner.md#offline-replay)
 
 -   **Explore the sample company**
 
@@ -59,7 +59,7 @@ Compare the answer with the document in the console. Learn [what counts as a fac
 
 ## Design notes
 
-The guides cover the [v2026.12.15.1 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.15.1) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
+The guides cover the [v2026.12.16 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.16) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
 
 <a id="ontology-essays"></a>
 <a id="fde-essays"></a>

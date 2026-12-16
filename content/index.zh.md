@@ -9,7 +9,7 @@ hide:
 
 ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做业务。ORYH 校验权限、保存单据，让你能查清每个决定影响了哪些记录。
 
-[跑通第一条审批流程](start/first-workflow.md){ .md-button .md-button--primary }
+[体验第一次审批派单](start/first-workflow.md){ .md-button .md-button--primary }
 [体验演示公司](manual/install.md){ .md-button }
 [接入 Agent](manual/connect-agent.md){ .md-button }
 
@@ -17,11 +17,11 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
 <div class="grid cards" markdown>
 
--   **用 Claude Code 提交报价**
+-   **一个 Agent，改一句规则**
 
-    安装独立实验环境，选择自己的 Agent 或 Flow Runner 处理报价。只改规则里的一句话，看看下一张 100 美元的报价会交给谁。
+    在 Docker 默认演示公司里提交两张 100 美元的报价。只改审核人，在首页对照两次待办和各自引用的原文。
 
-    [跟着完成审批 →](start/first-workflow.md) · [免密钥回放](concepts/flow-runner.md#offline-replay)
+    [对照两次派单 →](start/first-workflow.md) · [免密钥回放](concepts/flow-runner.md#offline-replay)
 
 -   **体验演示公司的第一笔业务**
 
@@ -57,7 +57,7 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
 ## 设计说明
 
-操作指南以[公开版 v2026.12.15.1](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.15.1) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
+操作指南以[公开版 v2026.12.16](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.16) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
 
 <a id="_4"></a>
 <a id="fde"></a>

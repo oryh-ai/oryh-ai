@@ -63,7 +63,8 @@ plugins:
         First boot: 首次启动
         Connect your agent: 接入 Agent
         Your first transaction: 第一笔业务
-        Your first workflow: 跑通第一条审批流程
+        Your first workflow: 用一个 Agent 体验审批派单
+        Multi-user approval lab: 多人审批实验
         Business facts: 业务事实
         Agents and decisions: Agent 如何决策
         Flow Runner: 自己的 Agent 与 Flow Runner
@@ -174,6 +175,7 @@ nav:
   - Connect your agent: manual/connect-agent.md
   - Your first transaction: start/first-transaction.md
   - Your first workflow: start/first-workflow.md
+  - Multi-user approval lab: start/approval-lab.md
 - Core concepts:
   - Business facts: concepts/facts.md
   - Agents and decisions: concepts/agents.md

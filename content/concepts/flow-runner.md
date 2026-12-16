@@ -11,7 +11,7 @@ documents and starts an agent. The runner itself never chooses the reviewer.
 - **Want ORYH to start the agent?** [Try the optional Flow Runner](#run-with-pi)
   or [replay its test without keys](#offline-replay).
 
-**Starting from scratch?** [Install the lab, submit two quotations with Claude Code and compare their reviewers](../start/first-workflow.md).
+**Starting from scratch?** [Use one agent in the default Docker company and compare two review tasks](../start/first-workflow.md).
 
 ## Use your own agent {#use-your-own-agent}
 

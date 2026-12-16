@@ -38,7 +38,8 @@ With the original USD 2,500 price and no other adjustments, the sample
 
 The draft should still show USD 2,500. If the rules changed, check their effective versions.
 
-Want to **submit and approve** a quote? [Run your first workflow with Claude Code](first-workflow.md)
-in a separate lab. Keep this sample draft and its discount rules unchanged.
+[Submit two USD 100 quotes with one agent](first-workflow.md) in this same company.
+The trial leaves this draft and its discount rules intact. For human decisions
+and final approval, use the [multi-user lab](approval-lab.md).
 
 Continue with [the order example](../scenarios/sales.md) or learn [what the system records](../concepts/facts.md).

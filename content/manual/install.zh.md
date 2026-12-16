@@ -11,14 +11,14 @@
 打开一个新终端，在新目录里执行以下命令。源码、API 和控制台使用同一版本，网关只监听本机。要从空工作区开始，请在首次运行 `docker compose up` 前，按下文“第一个工作区”的说明关闭演示数据。
 
 ```bash
-git clone --depth 1 --branch v2026.12.15.1 https://github.com/AIE-enginehub/Oryh.git oryh-trial &&
+git clone --depth 1 --branch v2026.12.16 https://github.com/AIE-enginehub/Oryh.git oryh-trial &&
 cd oryh-trial && (
 cat > .env <<'EOF'
 ORYH_CONSOLE_PORT=127.0.0.1:8080
 ORYH_API_IMAGE=ghcr.io/aie-enginehub/oryh-api
 ORYH_CONSOLE_IMAGE=ghcr.io/aie-enginehub/oryh-console
-ORYH_API_TAG=v2026.12.15.1
-ORYH_CONSOLE_TAG=v2026.12.15.1
+ORYH_API_TAG=v2026.12.16
+ORYH_CONSOLE_TAG=v2026.12.16
 EOF
 docker compose up -d --pull always --no-build --wait
 )
@@ -56,11 +56,11 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 ## 体验演示工作区 {#demo-workspace}
 
-打开 <http://127.0.0.1:8080/openapi.json>，核对 `info.version`。本次预构建试用应显示 `2026.12.15.1`。如果 PostgreSQL 报错 `No space left on device`，请同时检查 Docker 虚拟磁盘和宿主机的可用空间。
+打开 <http://127.0.0.1:8080/openapi.json>，核对 `info.version`。本次预构建试用应显示 `2026.12.16`。如果 PostgreSQL 报错 `No space left on device`，请同时检查 Docker 虚拟磁盘和宿主机的可用空间。
 
 首次启动默认创建虚拟公司 Northwind Instruments，总览页会显示 **3 条业务记录**。点击**查看示例发票**，核对 Cascade Marine Lab 的发票 `INV-000001`，未结金额应为 **7,400 美元**。返回总览页[接入智能体](connect-agent.md)，展开**试做一张报价**，先做只读推演。保存草稿后，可点击报价列表的**刷新**，或保持页面可见，等待最多 15 秒。
 
-演示库不需要 Flow Runner。想提交和审批报价，请进入[独立的流程实验环境](https://docs.oryh.ai/zh/start/first-workflow/)，选择自己的 Agent 或 Flow Runner。不要覆盖 Northwind 的折扣规则。
+想看业务流程如何变化？[用一个 Agent 改一句规则](https://docs.oryh.ai/zh/start/first-workflow/)。在首页依次复制三条提示词，每步执行后刷新。两张 100 美元的报价先后交给 Avery（v1）和 Blair（v2），都停在待审核状态。实验使用独立命名的规则，不修改默认折扣制度，无需另开工作区、切换账号或启动 Flow Runner。已有数据库不会补写演示数据。体验新版时，请先停止旧实例，换新目录和独立的 Compose 项目名。
 
 使用 `docker compose stop` 暂停服务，使用 `docker compose start` 恢复。源码有改动时，可重新执行 `docker compose up -d --build --wait`。重启会保留数据，执行 `docker compose down -v` 会删除数据库卷。
 

@@ -5,7 +5,7 @@
 - **新开发者建议先[用自己的 Agent](#use-your-own-agent)。** 先让它解释一张单据，再确认写入。以后也可以用自己的定时任务唤醒它。
 - **希望由 ORYH 唤醒 Agent？** 可以选用 [Flow Runner + Pi](#run-with-pi)，也可以先[离线回放](#offline-replay)，无需密钥。
 
-**第一次使用？** [从安装开始，用 Claude Code 提交两张报价，看规则如何改变审批人](../start/first-workflow.md)。
+**第一次使用？** [在 Docker 默认演示公司里，用一个 Agent 对比两次派单](../start/first-workflow.md)。
 
 ## 用自己的 Agent 代替 Flow Runner {#use-your-own-agent}
 
