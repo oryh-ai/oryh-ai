@@ -32,7 +32,7 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
     哪些变化只要发布规则？什么时候需要改技能、新增对象或设置自动审批流程？
 
-    [修改规则 →](customization/rules.md) · [配置审批流](customization/approvals.md)
+    [修改规则 →](customization/rules.md) · [试用 Flow Runner](concepts/flow-runner.md) · [配置审批流](customization/approvals.md)
 
 -   **为公司启用 ORYH**
 

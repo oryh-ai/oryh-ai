@@ -4,6 +4,9 @@ A sales manager wants to review discounts above 10%. Automate delivery of the ta
 
 ## Define and test the route
 
+New to drivers? [Run the one-reviewer example](../concepts/flow-runner.md)
+first. The conditional discount rule below needs a different driver.
+
 > For sales quotations, compare each non-gift unit price against its list-price snapshot. Above 10% discount, assign the sales manager. At or below 10%, follow the existing route. If the price or manager is missing, stop for review. Show test cases and do not publish.
 
 1. Read the current `approval_flow` for `builtin` / `sales_quotation`, the state machine and existing subscriptions. Verify the manager has a linked employee and approval authority. Confirm the exact rule with the owner before publishing with `workflows.publish`.

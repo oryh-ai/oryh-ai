@@ -65,6 +65,7 @@ plugins:
         Your first transaction: 第一笔业务
         Business facts: 业务事实
         Agents and decisions: Agent 如何决策
+        Flow Runner: Flow Runner：从提交到审批
         Business rules: 业务规则
         Skills and permissions: 技能与权限
         Audit and accountability: 审计与责任追溯
@@ -174,6 +175,7 @@ nav:
 - Core concepts:
   - Business facts: concepts/facts.md
   - Agents and decisions: concepts/agents.md
+  - Flow Runner: concepts/flow-runner.md
   - Business rules: concepts/rules.md
   - Skills and permissions: concepts/skills.md
   - Audit and accountability: concepts/audit.md

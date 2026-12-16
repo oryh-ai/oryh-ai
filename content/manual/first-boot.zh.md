@@ -27,14 +27,17 @@ docker compose logs api | grep -A6 "standalone workspace created"
 ================================================================
   oryh standalone workspace created
   company:   Northwind Instruments
+  workspace id: <工作区 ID>
   console:   sign in as admin@oryh.local
   password:  <自动生成的密码>   （首次登录后请修改）
-  agent key: oryh_sk_...       (service key for connecting agents)
+  agent key: <工作区服务密钥>   (service key for connecting agents)
   This is printed ONCE. Store it now.
 ================================================================
 ```
 
 `password:` 这一行**只在密码是自动生成时才出现**。如果是你自己通过 `ORYH_STANDALONE_ADMIN_PASSWORD` 设的，系统认为设它的人已经知道，不会回显。
+
+配置 [Flow Runner](operations.md#run-the-flow-runner) 时，将 `workspace id` 填入 `tenant_id`。`agent key` 是 ORYH 工作区服务密钥，不是模型提供商的密钥。旧镜像没有打印 ID 时，可按该指南查询。
 
 **立即将生成的凭据存入私有密钥管理工具。** 工作区服务密钥权限很大，日常工作请使用个人[设备授权](connect-agent.md)。不要把启动日志、邀请或密码重置链接粘贴到聊天或工单中。
 

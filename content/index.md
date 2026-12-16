@@ -34,7 +34,7 @@ ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH
 
     Decide when to publish a rule, change a skill, add an object or automate an approval.
 
-    [Change a rule →](customization/rules.md) · [Route an approval](customization/approvals.md)
+    [Change a rule →](customization/rules.md) · [Try Flow Runner](concepts/flow-runner.md) · [Route an approval](customization/approvals.md)
 
 -   **Run your own workspace**
 

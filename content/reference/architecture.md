@@ -17,7 +17,7 @@ Optional Flow Runner ────────────────┘
 | Console | Let authorized users administer, inspect records and handle exceptions |
 | API | Resolve identity, check capabilities and transitions, validate references and enforce invariants |
 | PostgreSQL | Persist workspace records, versions, relationships and audit data |
-| Optional Flow Runner | Run configured skills for enabled subscriptions using a model and service credential |
+| [Optional Flow Runner](../concepts/flow-runner.md) | Check subscribed queues and run a driver against the workspace's rules and records |
 
 ## Trace a request
 

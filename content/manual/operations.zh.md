@@ -74,13 +74,13 @@ docker compose logs api | grep -A6 "\[oryh email\]"
 
 ## 启动流程 Agent（可选） {#run-the-flow-runner}
 
-Flow Runner 是自动推进审批的服务端 Agent。Compose 的 `flow-runner` 配置会启动第五个服务，镜像已包含 Pi 运行时。请先[启动四个核心服务](install.md)并确认工作区可用。
+Flow Runner 按订阅唤醒 Agent，推进单据。在规则和权限允许时，驱动技能还可以创建关联单据。先了解[工作原理并运行报价示例](https://docs.oryh.ai/zh/concepts/flow-runner/)。Compose 的 `flow-runner` 配置会启动第五个服务，镜像已包含 Pi 运行时。请先[启动四个核心服务](install.md)并确认工作区可用。
 
 ### 1. 配置工作区和模型
 
-在**访问凭证**中签发专用服务密钥，或使用[首次启动](first-boot.md)时保存的工作区服务密钥。用它作为 `X-API-Key` 请求头访问 `GET /api/v1/tenant`，返回的 `data.id` 是工作区 ID。
+将[首次启动](first-boot.md)日志中的 `workspace id` 填入 `tenant_id`。在**访问凭证**中签发专用服务密钥，或使用首次启动时保存的 `agent key`。如果没有工作区 ID，可用服务密钥作为 `X-API-Key` 请求头访问 `GET /api/v1/tenant`，读取返回的 `data.id`。
 
-把下面两个 JSON 文件放在代码仓库之外的私有目录，并确保容器内的 UID 10001 能够读取。请勿把真实密钥写入版本库或发给 Agent。
+把 `flow-runner-credentials.example.json` 和 `flow-runner-provider.example.json` 复制到仓库外的私有目录，去掉文件名中的 `.example`，只在副本中填写密钥。旧版没有模板时可按下方示例创建文件。确保容器内的 UID 10001 能够读取。请勿把真实密钥写入版本库或发给 Agent。
 
 `flow-runner-credentials.json` 指定要处理的工作区。
 
@@ -110,7 +110,7 @@ ORYH_RUNNER_PI_MODEL=<模型 ID>
 
 以销售报价为例，为审批人关联员工档案，在[业务规则](../design/business-rules.md)中发布该类单据的 `approval_flow`。规则需要在测试日期生效，并能定位实际审批人。
 
-公开版需要工作区提供负责推进流程的技能。可让管理员的 Agent 使用 `oryh-skill-author` 编写技能，或导入已有技能。技能元数据需要匹配推进权限，例如 `required_capability: quotation.advance`。在指令中写明怎样读取审批规则、选择审批人并调用 ORYH API。
+公开版需要安装驱动技能。在一次性测试工作区可[导入报价示例](https://docs.oryh.ai/zh/concepts/flow-runner/#run-with-pi)。自己的业务流程可让管理员的 Agent 使用 `oryh-skill-author` 编写技能，或导入已有技能。技能元数据需要匹配推进权限，例如 `required_capability: quotation.advance`。在指令中写明怎样读取审批规则、选择审批人并调用 ORYH API。
 
 如需导入本地技能目录，请替换下面的目录，并先把 `TENANT_ID` 设为实际工作区 ID。
 
@@ -124,10 +124,21 @@ docker compose exec api python scripts/import_skill.py /tmp/oryh-workflow-skill 
 
 ### 3. 验证单据是否推进
 
-在源码部署中启动并检查服务。
+**使用预构建镜像试用**时，在现有 `.env` 中的 `ORYH_API_TAG` 后追加 `ORYH_RUNNER_IMAGE=ghcr.io/aie-enginehub/oryh-flow-runner` 和 `ORYH_RUNNER_TAG=${ORYH_API_TAG}`。四个核心服务已启动时，只需启动 Runner：
+
+```bash
+docker compose --profile flow-runner up -d --pull always --no-build --no-deps flow-runner
+```
+
+**从源码构建**时，不设置上述预构建镜像参数，改用：
 
 ```bash
 docker compose --profile flow-runner up -d --build --wait
+```
+
+两种方式都可以这样检查服务：
+
+```bash
 docker compose --profile flow-runner ps
 docker compose --profile flow-runner logs --tail=100 flow-runner
 ```

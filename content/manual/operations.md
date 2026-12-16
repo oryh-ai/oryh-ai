@@ -135,18 +135,24 @@ Before switching to SMTP, enable TLS for the shared deployment and set `ORYH_BAS
 
 ## Run the Flow Runner
 
-The Flow Runner is the server-side agent for unattended approval routing.
+Flow Runner starts an agent to route pending documents. A driver can also
+create follow-up records when rules and permissions allow. See
+[how Flow Runner works and run the quotation example](https://docs.oryh.ai/concepts/flow-runner/).
 The `flow-runner` Compose profile starts it as a fifth service. Its Docker
 image already includes the Pi agent runtime. Start the
 [core stack](install.md#get-it-running) first so you have a workspace.
 
 ### 1. Configure workspace and model access
 
-Use the workspace service key from [first boot](first-boot.md), or issue a
-dedicated service key in **Access credentials**. Call `GET /api/v1/tenant` with
-that key in the `X-API-Key` header and use the returned `data.id` as the workspace
-ID. Save the following two JSON files in a directory outside the checkout.
-The runner container must be able to read the files as UID 10001.
+Use the `workspace id` from [first boot](first-boot.md) as `tenant_id`.
+Issue a dedicated service key in **Access credentials** or use the first-boot
+`agent key`. If you do not have the ID, call `GET /api/v1/tenant` with the
+service key in the `X-API-Key` header and use the returned `data.id`.
+
+Copy `flow-runner-credentials.example.json` and `flow-runner-provider.example.json`
+to a private directory outside the checkout, removing `.example` from the
+filenames. If your checkout has no templates, create the files as shown below.
+Only edit the copies. The runner container must be able to read them as UID 10001.
 
 `flow-runner-credentials.json`:
 
@@ -183,7 +189,9 @@ an employee record. Use [business rules](../design/business-rules.md) to publish
 `approval_flow` rule for that family. The rule must be in force for the date
 of the test and name approvers the agent can resolve in the workspace.
 
-The public checkout requires a workspace-authored driver skill. Use
+The public checkout requires an installed driver skill. In a disposable
+workspace, you can [import the example](https://docs.oryh.ai/concepts/flow-runner/#run-with-pi).
+For your own workflow, use
 `oryh-skill-author` with an administrator's connected agent, or import a skill
 directory that you already maintain. The skill needs the matching advance
 capability in its frontmatter, such as `required_capability: quotation.advance`,
@@ -212,11 +220,24 @@ subscription with the expected `entity_type` and `driver_skill`.
 
 ### 3. Start the service and verify a document advances
 
-Run these commands from the [source checkout](install.md#build-from-source)
-with the matching workspace configuration.
+For the **prebuilt trial**, set `ORYH_RUNNER_IMAGE=ghcr.io/aie-enginehub/oryh-flow-runner`
+and `ORYH_RUNNER_TAG=${ORYH_API_TAG}` after `ORYH_API_TAG` in the existing `.env`.
+With the core services already running, start just the runner:
+
+```bash
+docker compose --profile flow-runner up -d --pull always --no-build --no-deps flow-runner
+```
+
+For a [source build](install.md#build-from-source), omit the prebuilt image
+settings and use the build command instead:
 
 ```bash
 docker compose --profile flow-runner up -d --build --wait
+```
+
+For either installation, check the service and its log:
+
+```bash
 docker compose --profile flow-runner ps
 docker compose --profile flow-runner logs --tail=100 flow-runner
 ```
