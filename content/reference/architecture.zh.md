@@ -23,6 +23,6 @@ Agent ─── MCP 工具或 REST ───────┼── API ── Pos
 
 发货工具调用和 REST 请求进入同一套业务接口。分仓方案由 Agent 按规则制定，API 检查经办人和关联单据。库存过账后，同一张发货单再次过账会被拒绝。分别回查发货单和订单核对结果。
 
-[Compose 部署](../manual/install.md)的四个核心服务为 `gateway`、`console`、`api` 和 `db`。交互式 Agent 独立运行。需要无人值守时再配置[流程代理](../manual/operations.md#run-the-flow-runner)。
+[Compose 部署](../manual/install.md)的四个核心服务为 `gateway`、`console`、`api` 和 `db`。[自己的 Agent](../concepts/flow-runner.md#use-your-own-agent) 独立运行，可按需调用或自行调度。也可以选用 [Flow Runner](../manual/operations.md#run-the-flow-runner) 检查队列并启动 Agent。
 
 [REST API](rest.md) · [MCP](mcp.md) · [权限与技能对照](../design/capabilities-skills-api.md)

@@ -9,14 +9,21 @@ hide:
 
 ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做业务。ORYH 校验权限、保存单据，让你能查清每个决定影响了哪些记录。
 
-[本地试用](manual/install.md){ .md-button .md-button--primary }
+[跑通第一条审批流程](start/first-workflow.md){ .md-button .md-button--primary }
+[体验演示公司](manual/install.md){ .md-button }
 [接入 Agent](manual/connect-agent.md){ .md-button }
 
 ## 从哪里开始
 
 <div class="grid cards" markdown>
 
--   **体验第一笔业务**
+-   **用 Claude Code 提交报价**
+
+    安装独立实验环境，选择自己的 Agent 或 Flow Runner 处理报价。只改规则里的一句话，看看下一张 100 美元的报价会交给谁。
+
+    [跟着完成审批 →](start/first-workflow.md) · [免密钥回放](concepts/flow-runner.md#offline-replay)
+
+-   **体验演示公司的第一笔业务**
 
     在演示公司查一张未结清的发票，再预览一份报价，确认后只保存草稿。
 
@@ -32,7 +39,7 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
     哪些变化只要发布规则？什么时候需要改技能、新增对象或设置自动审批流程？
 
-    [修改规则 →](customization/rules.md) · [试用 Flow Runner](concepts/flow-runner.md) · [配置审批流](customization/approvals.md)
+    [修改规则 →](customization/rules.md) · [用自己的 Agent 推进流程](concepts/flow-runner.md#use-your-own-agent) · [配置审批流](customization/approvals.md)
 
 -   **为公司启用 ORYH**
 

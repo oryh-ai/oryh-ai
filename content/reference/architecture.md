@@ -23,6 +23,6 @@ Optional Flow Runner ────────────────┘
 
 A shipment tool call reaches the same application logic as a REST request. The warehouse policy determines allocation. The API checks the actor and linked records. Once stock is posted, a second posting for the same shipment is refused. Read back the shipment and order separately.
 
-The [Compose deployment](../manual/install.md) uses four core services, `gateway`, `console`, `api` and `db`. An interactive agent runs separately. Add the [runner](../manual/operations.md#run-the-flow-runner) for unattended work.
+The [Compose deployment](../manual/install.md) uses four core services, `gateway`, `console`, `api` and `db`. [Your agent](../concepts/flow-runner.md#use-your-own-agent) runs separately, on request or on your schedule. The optional [Flow Runner](../manual/operations.md#run-the-flow-runner) provides queue polling and agent startup.
 
 [REST API](rest.md) · [MCP](mcp.md) · [Capability map](../design/capabilities-skills-api.md)

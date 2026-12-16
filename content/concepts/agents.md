@@ -12,6 +12,6 @@ A general-purpose agent such as Claude Code or Codex can work with ORYH. The sam
 
 ## Who acts next?
 
-An interactive session runs when asked. Unattended work requires a configured trigger and driver. Publishing text alone does not start a watcher. A warehouse still confirms the physical handoff.
+[Your own agent](flow-runner.md#use-your-own-agent) can pick up the next step when asked or on your schedule. Flow Runner is an optional way to check the queue and start an agent. Publishing text alone does not start a watcher. A warehouse still confirms the physical handoff.
 
 Try the [warehouse example](../scenarios/sales.md), then see [which rules the agent reads](rules.md) and [what its identity allows](skills.md).

@@ -63,9 +63,10 @@ plugins:
         First boot: 首次启动
         Connect your agent: 接入 Agent
         Your first transaction: 第一笔业务
+        Your first workflow: 跑通第一条审批流程
         Business facts: 业务事实
         Agents and decisions: Agent 如何决策
-        Flow Runner: Flow Runner：从提交到审批
+        Flow Runner: 自己的 Agent 与 Flow Runner
         Business rules: 业务规则
         Skills and permissions: 技能与权限
         Audit and accountability: 审计与责任追溯
@@ -172,6 +173,7 @@ nav:
   - First boot: manual/first-boot.md
   - Connect your agent: manual/connect-agent.md
   - Your first transaction: start/first-transaction.md
+  - Your first workflow: start/first-workflow.md
 - Core concepts:
   - Business facts: concepts/facts.md
   - Agents and decisions: concepts/agents.md

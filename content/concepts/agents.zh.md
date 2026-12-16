@@ -12,6 +12,6 @@ Claude Code、Codex 等通用 Agent 可以连接 ORYH。同一款客户端既能
 
 ## 下一步由谁来做
 
-交互会话由人发起。若要无人值守，需配置触发条件和驱动技能。单独发布一段文字不会启动监听任务。实际货物交接仍由仓库确认。
+[自己的 Agent](flow-runner.md#use-your-own-agent) 可按需或定时接手。也可以选用 Flow Runner 检查队列并启动 Agent。单独发布一段文字不会启动监听任务。实际货物交接仍由仓库确认。
 
 可以先看[多仓发货案例](../scenarios/sales.md)，再了解 [Agent 读取哪些规则](rules.md)以及[身份允许哪些操作](skills.md)。

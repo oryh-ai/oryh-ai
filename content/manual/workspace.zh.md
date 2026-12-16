@@ -47,7 +47,7 @@ docker compose logs api | grep -A6 "\[oryh email\]"
 
 ## 公司制度
 
-用 `oryh-business-rules` 核对模板草稿和已发布版本。先解决一个具体问题，例如报价折扣超过阈值时由谁审批。写明负责人、例外和生效日期，由有发布权限的人发布。Agent 决策时读取适用版本。若要无人值守地分派任务，还需[配置驱动技能和订阅](operations.md#run-the-flow-runner)。详见[业务规则](../design/business-rules.md)。
+用 `oryh-business-rules` 核对模板草稿和已发布版本。先解决一个具体问题，例如报价折扣超过阈值时由谁审批。写明负责人、例外和生效日期，由有发布权限的人发布。Agent 决策时读取适用版本。[自己的 Agent](https://docs.oryh.ai/zh/concepts/flow-runner/#use-your-own-agent) 可按需或定时执行。只有选用 [Flow Runner](operations.md#run-the-flow-runner) 时才需要配置驱动技能和订阅。详见[业务规则](../design/business-rules.md)。
 
 ## 你自己的对象类型
 

@@ -9,7 +9,8 @@ hide:
 
 ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH checks permissions, keeps the records and makes each decision traceable to the documents it affected.
 
-[Try ORYH locally](manual/install.md){ .md-button .md-button--primary }
+[Run your first workflow](start/first-workflow.md){ .md-button .md-button--primary }
+[Try the sample company](manual/install.md){ .md-button }
 [Connect an agent](manual/connect-agent.md){ .md-button }
 
 <a id="running-it-yourself"></a>
@@ -18,7 +19,13 @@ ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH
 
 <div class="grid cards" markdown>
 
--   **Take a first step**
+-   **Submit a quotation with Claude Code**
+
+    Install an isolated lab. Choose your own agent or Flow Runner. Change one sentence in the rule and see who gets the next USD 100 quote.
+
+    [Follow the approval →](start/first-workflow.md) · [Replay without keys](concepts/flow-runner.md#offline-replay)
+
+-   **Explore the sample company**
 
     Check an open invoice in a fictional company. Preview a quotation and save it as a draft.
 
@@ -34,7 +41,7 @@ ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH
 
     Decide when to publish a rule, change a skill, add an object or automate an approval.
 
-    [Change a rule →](customization/rules.md) · [Try Flow Runner](concepts/flow-runner.md) · [Route an approval](customization/approvals.md)
+    [Change a rule →](customization/rules.md) · [Use your own agent](concepts/flow-runner.md#use-your-own-agent) · [Route an approval](customization/approvals.md)
 
 -   **Run your own workspace**
 

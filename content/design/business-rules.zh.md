@@ -21,7 +21,7 @@
 
 草稿允许修改。发布后正文冻结，修订时发布下一版。废止会结束适用期并保留历史。后三类规则按 `entity_kind=builtin` 或 `entity_kind=business_object` 再加对象类型定位。将审批路线、提交要求和后续动作分开，填单人就不必从整段审批流程里寻找所需证据。
 
-发布同类单据的审批流程可以解除订阅停泊。无人值守仍要配置驱动技能、启用订阅和[运行流程代理](../manual/operations.md#run-the-flow-runner)。
+发布规则不会自动执行规则。可以[让自己的 Agent](https://docs.oryh.ai/zh/concepts/flow-runner/#use-your-own-agent) 按需或定时读取并执行。若选用 [Flow Runner](../manual/operations.md#run-the-flow-runner)，发布同类单据的审批流程可以解除订阅停泊，仍需配置驱动技能并启用订阅。
 
 ## 模板草稿 {#seeded-drafts-the-catalog-ships-a-starting-text}
 

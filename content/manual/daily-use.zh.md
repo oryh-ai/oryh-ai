@@ -45,7 +45,7 @@
 | 对一份单据审批、驳回或退回 | `oryh-approve` |
 | 告诉相关人「有东西动了」 | `approval-notifier` |
 
-`oryh-approve` 记录审批人的决定。另一个负责推进流程的技能读取审批规则，把单据送给相应的人。公开版提供规则模板，托管服务另行维护路由技能。自托管若要自动推进，需要有权限的驱动技能、启用的订阅，以及配好工作区和模型凭据的 [Flow Runner](operations.md#run-the-flow-runner)。
+`oryh-approve` 记录审批人本人的决定。[自己的 Agent](https://docs.oryh.ai/zh/concepts/flow-runner/#use-your-own-agent) 可以按需或定时读取规则、核对决定并推进单据。也可以选用 [Flow Runner](operations.md#run-the-flow-runner) 来启动这项工作。
 
 ## 销售线索
 

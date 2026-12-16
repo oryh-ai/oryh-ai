@@ -74,7 +74,9 @@ docker compose logs api | grep -A6 "\[oryh email\]"
 
 ## 启动流程 Agent（可选） {#run-the-flow-runner}
 
-Flow Runner 按订阅唤醒 Agent，推进单据。在规则和权限允许时，驱动技能还可以创建关联单据。先了解[工作原理并运行报价示例](https://docs.oryh.ai/zh/concepts/flow-runner/)。Compose 的 `flow-runner` 配置会启动第五个服务，镜像已包含 Pi 运行时。请先[启动四个核心服务](install.md)并确认工作区可用。
+**新开发者建议先[使用自己的 Agent](https://docs.oryh.ai/zh/concepts/flow-runner/#use-your-own-agent)。** 如果自行唤醒 Agent 或使用自己的调度器，请跳过本节。希望由 ORYH 按订阅检查队列、启动 Agent 时，再启用 Flow Runner。Agent 解读规则，在权限范围内分派待办、推进状态或生成关联单据。每个队列只保留一个执行方。
+
+Compose 的 `flow-runner` 配置会启动第五个服务，镜像已包含 Pi 运行时。请先[启动四个核心服务](install.md)并确认工作区可用。
 
 ### 1. 配置工作区和模型
 

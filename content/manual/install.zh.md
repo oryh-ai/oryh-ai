@@ -60,7 +60,7 @@ docker compose logs api | grep -A6 "standalone workspace created"
 
 首次启动默认创建虚拟公司 Northwind Instruments，总览页会显示 **3 条业务记录**。点击**查看示例发票**，核对 Cascade Marine Lab 的发票 `INV-000001`，未结金额应为 **7,400 美元**。返回总览页[接入智能体](connect-agent.md)，展开**试做一张报价**，先做只读推演。保存草稿后，可点击报价列表的**刷新**，或保持页面可见，等待最多 15 秒。
 
-需要自动推进审批时，再[配置流程 Agent](operations.md#run-the-flow-runner)。
+演示库不需要 Flow Runner。想提交和审批报价，请进入[独立的流程实验环境](https://docs.oryh.ai/zh/start/first-workflow/)，选择自己的 Agent 或 Flow Runner。不要覆盖 Northwind 的折扣规则。
 
 使用 `docker compose stop` 暂停服务，使用 `docker compose start` 恢复。源码有改动时，可重新执行 `docker compose up -d --build --wait`。重启会保留数据，执行 `docker compose down -v` 会删除数据库卷。
 
