@@ -4,7 +4,9 @@
 
 ## 托管工作区 {#hosted-workspace}
 
-使用已激活的 [oryh.ai](https://oryh.ai) 账号。团队已有工作区时，请管理员邀请你。也可以[申请工作区](https://oryh.ai/web/register)，审核通过后再连接。选择下方一种客户端，通过 MCP 在浏览器里授权，无需单独安装技能包。
+使用个人或工作邮箱[注册 oryh.ai](https://oryh.ai/web/register)。点击邮件中的验证链接，即可创建工作区并立即登录。如果团队已有工作区，请联系团队管理员邀请你加入。
+
+选择下方一种客户端，在浏览器中授权。使用托管 MCP 无需单独下载技能包。
 
 **Claude Code**
 
