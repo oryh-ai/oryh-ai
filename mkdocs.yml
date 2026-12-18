@@ -8,6 +8,8 @@ repo_url: https://github.com/AIE-enginehub/Oryh
 repo_name: AIE-enginehub/Oryh
 copyright: Apache-2.0 · ORYH is a trademark of its owner — see TRADEMARK.md
 docs_dir: content
+extra_javascript:
+- assets/analytics-v1.js
 theme:
   name: material
   logo: assets/oryh-icon.png
