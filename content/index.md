@@ -9,8 +9,10 @@ hide:
 
 ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH checks permissions, keeps the records and makes each decision traceable to the documents it affected.
 
-[Run your first workflow](start/first-workflow.md){ .md-button .md-button--primary }
-[Try the sample company](manual/install.md){ .md-button }
+Once Docker is running, open your local agent and paste the connection prompt from the installation guide. Ask it to check an invoice, then change one sentence in a rule and see who gets the next quote.
+
+[Start Docker and connect your agent](manual/install.md){ .md-button .md-button--primary }
+[Run your first workflow](start/first-workflow.md){ .md-button }
 [Connect an agent](manual/connect-agent.md){ .md-button }
 
 <a id="running-it-yourself"></a>
@@ -55,11 +57,11 @@ ORYH is an open-source ERP and CRM. Tell your agent how your company works. ORYH
 
 > Which workspace am I in? Show one open sales invoice, its customer and outstanding amount. If none is visible, say so. Change nothing.
 
-Compare the answer with the document in the console. Learn [what counts as a fact](concepts/facts.md), [how the agent decides](concepts/agents.md) and [how to check its work](concepts/audit.md).
+You can double-check the answer against the saved invoice in the console. Learn [what counts as a fact](concepts/facts.md), [how the agent decides](concepts/agents.md) and [how to check its work](concepts/audit.md).
 
 ## Design notes
 
-The guides cover the [v2026.12.16 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.16) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
+The guides cover the [v2026.12.19 public release](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.19) and identify hosted differences. Explore [architecture](reference/architecture.md), [REST](reference/rest.md), [MCP](reference/mcp.md), [rule versions](design/business-rules.md) or the [source](https://github.com/AIE-enginehub/Oryh).
 
 <a id="ontology-essays"></a>
 <a id="fde-essays"></a>

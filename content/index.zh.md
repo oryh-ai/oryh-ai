@@ -9,8 +9,10 @@ hide:
 
 ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做业务。ORYH 校验权限、保存单据，让你能查清每个决定影响了哪些记录。
 
-[体验第一次审批派单](start/first-workflow.md){ .md-button .md-button--primary }
-[体验演示公司](manual/install.md){ .md-button }
+用 Docker 启动演示公司后，先打开本机 Agent，粘贴安装指南里的连接提示词。让它查第一张发票，再在同一个会话里改一句规则，看看下一张报价交给谁。
+
+[启动 Docker，连接 Agent](manual/install.md){ .md-button .md-button--primary }
+[体验第一次审批派单](start/first-workflow.md){ .md-button }
 [接入 Agent](manual/connect-agent.md){ .md-button }
 
 ## 从哪里开始
@@ -53,11 +55,11 @@ ORYH 是一套开源 ERP 和 CRM。用自然语言告诉 Agent 公司怎样做�
 
 > 我连接的是哪个工作区？找一张未结清的销售发票，列出客户名称和未收金额。如果看不到符合条件的发票，请直接说明。不要修改任何记录。
 
-打开控制台核对原单。了解[什么是业务事实](concepts/facts.md)、[Agent 怎样决策](concepts/agents.md)和[如何复核操作](concepts/audit.md)。
+如需核对原单，可在控制台查看。了解[什么是业务事实](concepts/facts.md)、[Agent 怎样决策](concepts/agents.md)和[如何复核操作](concepts/audit.md)。
 
 ## 设计说明
 
-操作指南以[公开版 v2026.12.16](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.16) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
+操作指南以[公开版 v2026.12.19](https://github.com/AIE-enginehub/Oryh/releases/tag/v2026.12.19) 为准，另行标明托管差异。可继续阅读[系统架构](reference/architecture.md)、[REST API](reference/rest.md)、[MCP](reference/mcp.md)、[规则版本](design/business-rules.md)或查看[源码](https://github.com/AIE-enginehub/Oryh)。
 
 <a id="_4"></a>
 <a id="fde"></a>

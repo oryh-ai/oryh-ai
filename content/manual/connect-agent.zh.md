@@ -2,6 +2,30 @@
 
 先确认业务数据存在哪里。托管账号访问 `oryh.ai` 上的公司。[本地试用](install.md)使用独立的账号、数据库和连接页面。
 
+## 复制连接提示词 {#copy-prompt}
+
+[启动 Docker](install.md) 后，使用能下载文件、安装技能并运行 Python 3 的本地 Agent。下面的提示词适用于默认地址。若端口或域名不同，请替换两处地址，或从自己部署的 `/web/connect` 页面复制。
+
+**先打开本机的 Agent**（例如 Codex 或 Claude Code），把下面这段话粘贴到新会话。等 Agent 给出设备授权链接，再打开浏览器。
+
+```text
+连接我的 ORYH 工作区 http://127.0.0.1:8080。按 http://127.0.0.1:8080/connect.md 的说明安装技能，向我展示设备授权链接和设备码，等我确认。连接后核对工作区和账号，查看一张有权访问的未结销售发票。不要修改业务数据。
+```
+
+Agent 会读取 `/connect.md`，下载连接助手并给出授权链接和设备码。看到链接后，在启动 Compose 的终端里私下查看初始密码。
+
+```bash
+docker compose logs --no-log-prefix api | awk '/^[[:space:]]*password:/ {print $2}'
+```
+
+亲自打开 Agent 给出的链接，用 `admin@oryh.local` 登录。核对账号、设备名称和设备码后再授权。请勿把密码、密钥或日志发到对话里。
+
+**回到 Agent 会话。** 全新演示公司的名称应为 **Northwind Instruments**，客户 **Cascade Marine Lab** 的发票 `INV-000001` 还有 **7,400 美元**未结。这一步只读，不修改业务记录。
+
+首次登录后，请在[总览页](http://127.0.0.1:8080/)修改初始密码。如果客户端要求重开会话才能加载技能，直接[检查连接](#check-the-connection)，无需再次授权。
+
+远程 Agent 无法直接访问你电脑的本机地址，请勿为此将演示库暴露到公网。Agent 无法安装文件或服务端版本早于 v2026.12.19 时，按下文的手动安装步骤操作。
+
 ## 托管工作区 {#hosted-workspace}
 
 使用个人或工作邮箱[注册 oryh.ai](https://oryh.ai/web/register)。点击邮件中的验证链接，即可创建工作区并立即登录。如果团队已有工作区，请联系团队管理员邀请你加入。
@@ -29,9 +53,11 @@ codex mcp login oryh
 
 本地试用的地址是 `127.0.0.1:8080`。请在运行 ORYH 的电脑上使用本地 Agent。远程机器或独立容器里的 `127.0.0.1` 指向它自身。团队自建服务时，请把下文的本机地址换成实际的 HTTPS 地址。
 
+### 手动安装
+
 ### 1. 下载引导技能
 
-打开 <http://127.0.0.1:8080/web/connect>，或在终端下载并查看压缩包目录。
+在 <http://127.0.0.1:8080/web/connect?lang=zh> 展开**手动安装**，或在终端下载并查看压缩包目录。
 
 ```bash
 curl -fL http://127.0.0.1:8080/api/v1/connect-skill -o oryh-connect.zip
@@ -66,7 +92,7 @@ unzip -l oryh-connect.zip
 
 > 我目前连接的是哪家公司、哪个账号？查一张尚未收清的销售发票，列出客户、币种和未收金额。如果没有可见的发票，请直接说明。不要创建或修改任何记录。
 
-在全新的 **Northwind Instruments** 演示工作区中，打开控制台，找到销售发票 *Cascade Q4 Calibration Supply*，核对客户和未收金额。空工作区里可能没有发票。如果公司名称不对，先检查客户端连接的服务器，确认之前请勿写入数据。
+全新的 **Northwind Instruments** 演示工作区中，Agent 应查到 **Cascade Marine Lab** 的未结金额为 **7,400 美元**。如需核对原单，可在控制台查看销售发票 *Cascade Q4 Calibration Supply*。空工作区里可能没有发票。如果公司名称不对，先检查客户端连接的服务器，确认之前请勿写入数据。
 
 ## 保持最新
 

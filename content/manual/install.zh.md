@@ -2,7 +2,7 @@
 
 ## 需要什么
 
-安装 Git 和 Docker，使用 Compose v2 或更高版本。四个核心服务合计需要约 2 GB 内存和一个可用的 8080 端口。以下命令适用于 macOS、Linux 或 WSL。试用本地版无需注册托管账号。
+安装 Git 和 Docker，使用 Compose v2 或更高版本。四个核心服务合计需要约 2 GB 内存和一个可用的 8080 端口。以下命令适用于 macOS、Linux 或 WSL。试用本地版无需注册托管账号。请准备一个能下载文件、安装技能并运行 Python 3 的本地 Agent。
 
 ## 跑起来
 
@@ -11,18 +11,46 @@
 打开一个新终端，在新目录里执行以下命令。源码、API 和控制台使用同一版本，网关只监听本机。要从空工作区开始，请在首次运行 `docker compose up` 前，按下文“第一个工作区”的说明关闭演示数据。
 
 ```bash
-git clone --depth 1 --branch v2026.12.16 https://github.com/AIE-enginehub/Oryh.git oryh-trial &&
+git clone --depth 1 --branch v2026.12.19 https://github.com/AIE-enginehub/Oryh.git oryh-trial &&
 cd oryh-trial && (
 cat > .env <<'EOF'
 ORYH_CONSOLE_PORT=127.0.0.1:8080
 ORYH_API_IMAGE=ghcr.io/aie-enginehub/oryh-api
 ORYH_CONSOLE_IMAGE=ghcr.io/aie-enginehub/oryh-console
-ORYH_API_TAG=v2026.12.16
-ORYH_CONSOLE_TAG=v2026.12.16
+ORYH_API_TAG=v2026.12.19
+ORYH_CONSOLE_TAG=v2026.12.19
 EOF
 docker compose up -d --pull always --no-build --wait
 )
 ```
+
+### 打开 Agent，粘贴提示词 {#open-your-agent-and-paste-this-prompt}
+
+**先打开本机的 Agent**（例如 Codex 或 Claude Code），把下面这段话粘贴到新会话。等 Agent 给出设备授权链接，再打开浏览器。
+
+```text
+连接我的 ORYH 工作区 http://127.0.0.1:8080。按 http://127.0.0.1:8080/connect.md 的说明安装技能，向我展示设备授权链接和设备码，等我确认。连接后核对工作区和账号，查看一张有权访问的未结销售发票。不要修改业务数据。
+```
+
+Agent 会读取 `/connect.md`，下载连接助手并给出授权链接和设备码。看到链接后，在启动 Compose 的终端里私下查看初始密码。
+
+```bash
+docker compose logs --no-log-prefix api | awk '/^[[:space:]]*password:/ {print $2}'
+```
+
+亲自打开 Agent 给出的链接，用 `admin@oryh.local` 登录。核对账号、设备名称和设备码后再授权。请勿把密码、密钥或日志发到对话里。
+
+**回到 Agent 会话。** 全新演示公司的名称应为 **Northwind Instruments**，客户 **Cascade Marine Lab** 的发票 `INV-000001` 还有 **7,400 美元**未结。这一步只读，不修改业务记录。
+
+## 体验演示工作区 {#demo-workspace}
+
+留在同一个会话，试试[改一句规则，看看两张报价分别交给谁](https://docs.oryh.ai/zh/start/first-workflow/)。让 Agent 提交两张 100 美元的报价，中间只改一句试用规则。请它查回两条待办，看看为什么第一张交给 Avery，第二张交给 Blair。ORYH 会保留每次派单引用的规则版本。整个实验只需一个账号、一个 Agent。
+
+首次登录后，请在[总览页](http://127.0.0.1:8080/)点击**修改密码**，更换初始密码。想对照 Agent 的回答时，可以点击**查看示例发票**。端口不同或需要手动安装时，见[连接指南](connect-agent.md)。
+
+已有数据库不会补写演示数据。想从头试用，请使用新目录和独立的 Compose 项目名。
+
+### 保留试用设置
 
 镜像名、版本和本机端口已写入 `oryh-trial/.env`。换终端后进入这个目录即可继续操作。终端里已导出的同名环境变量优先级更高。可用 `docker compose config --images` 和 `docker compose port gateway 8080` 核对版本和地址。如需从源码构建，请使用另一个目录。
 
@@ -37,6 +65,8 @@ printf '%s\n' ORYH_CONSOLE_PORT=127.0.0.1:8080 >> .env
 docker compose up -d --build --wait
 ```
 
+启动后同样先[打开 Agent，粘贴提示词](#open-your-agent-and-paste-this-prompt)。
+
 ### 检查服务并登录 {#check-services}
 
 运行 `docker compose ps`，确认四个服务均为 healthy。
@@ -48,19 +78,9 @@ docker compose up -d --build --wait
 | `console` | 浏览器控制台，展示记录与设置。 |
 | `gateway` | nginx，负责发布本地端口。 |
 
-打开 <http://127.0.0.1:8080/>。默认管理员是 `admin@oryh.local`。在自己的终端里查看[首次启动日志](first-boot.md)，登录后在总览页点击**修改密码**。日志还含有服务密钥，请勿把日志粘贴到聊天或工单中。
+打开 <http://127.0.0.1:8080/openapi.json>，核对 `info.version`。本次预构建试用应显示 `2026.12.19`。如果 PostgreSQL 报错 `No space left on device`，请同时检查 Docker 虚拟磁盘和宿主机的可用空间。
 
-```bash
-docker compose logs api | grep -A6 "standalone workspace created"
-```
-
-## 体验演示工作区 {#demo-workspace}
-
-打开 <http://127.0.0.1:8080/openapi.json>，核对 `info.version`。本次预构建试用应显示 `2026.12.16`。如果 PostgreSQL 报错 `No space left on device`，请同时检查 Docker 虚拟磁盘和宿主机的可用空间。
-
-首次启动默认创建虚拟公司 Northwind Instruments，总览页会显示 **3 条业务记录**。点击**查看示例发票**，核对 Cascade Marine Lab 的发票 `INV-000001`，未结金额应为 **7,400 美元**。返回总览页[接入智能体](connect-agent.md)，展开**试做一张报价**，先做只读推演。保存草稿后，可点击报价列表的**刷新**，或保持页面可见，等待最多 15 秒。
-
-想看业务流程如何变化？[用一个 Agent 改一句规则](https://docs.oryh.ai/zh/start/first-workflow/)。在首页依次复制三条提示词，每步执行后刷新。两张 100 美元的报价先后交给 Avery（v1）和 Blair（v2），都停在待审核状态。实验使用独立命名的规则，不修改默认折扣制度，无需另开工作区、切换账号或启动 Flow Runner。已有数据库不会补写演示数据。体验新版时，请先停止旧实例，换新目录和独立的 Compose 项目名。
+通过 Agent 给出的设备链接登录。忘记密码时可查看[首次启动](first-boot.md)的恢复方法。
 
 使用 `docker compose stop` 暂停服务，使用 `docker compose start` 恢复。源码有改动时，可重新执行 `docker compose up -d --build --wait`。重启会保留数据，执行 `docker compose down -v` 会删除数据库卷。
 
